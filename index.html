@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUPMTI TP tracker</title>
+<meta name="description" content="TP 2026/27 by module: deadlines, links and progress.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='8' fill='%232142c7'/%3E%3Cpath d='M9 17.5l6 6L26 11' fill='none' stroke='%23ffd0d6' stroke-width='4.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--soft:light-dark(#eaf0ff,#1a2038);--ink:light-dark(#14183a,#eef0fb);--mute:light-dark(#555b7d,#a9b0d0);--line:light-dark(#d5dcf2,#2d3554);--link:light-dark(#2142c7,#9db2ff);--late:light-dark(#c22c14,#ff9785);--cob:light-dark(#2142c7,#2039a3);--pink:#ffd0d6;--tom:#ff5a40;--pale:#cddaff;--deep:#14183a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px)}p{margin:0}a{color:var(--link);text-underline-offset:3px}svg{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+.w{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(32px,5vw,60px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#top .w{display:flex;align-items:center;gap:4px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 21px Gabarito,sans-serif;color:var(--ink);text-decoration:none;min-height:44px}
+.logo svg{width:34px;flex:none}
+#top nav{display:flex}
+#top nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:500;border-radius:8px;white-space:nowrap}
+#top nav a:hover{background:var(--soft)}#top nav a[aria-current]{color:var(--link);font-weight:600;box-shadow:inset 0 -3px var(--link);border-radius:0}
+@media(max-width:560px){.logo span,#nav-home{display:none!important}#top nav a{padding:0 10px;font-size:15px}}
+</style>
+<div id="top"><div class="w">
+  <a class="logo" href="#home" aria-label="TP tracker, home"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#2142c7"/><path d="M9 17.5l6 6L26 11" fill="none" stroke="#ffd0d6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TP tracker</span></a>
+  <nav aria-label="Main"><a id="nav-home" href="#home">Home</a><a id="nav-to-submit" href="#to-submit">To submit</a><a id="nav-modules" href="#modules">Modules</a><a id="nav-all" href="#all">All TPs</a></nav>
+</div></div>
+
+<div id="v-home">
+<style>
+.hero{background:var(--cob);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:end}
+.hero svg{overflow:visible}.hero .t{position:relative;align-self:center;padding-block:clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(36px,5.4vw,58px)}
+.hero p{font-size:18px;margin-top:12px;max-width:44ch}
+.cd{display:flex;gap:22px;margin:26px 0 28px}
+.cd div{font-size:15px}.cd b{display:block;font:700 clamp(40px,5vw,56px)/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums;color:var(--pink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;background:#fff;color:#14183a}
+.btn:hover{background:var(--pink)}.btn.g{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.btn.g:hover{background:#ffffff26}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.hero .t{padding-bottom:8px}}
+</style>
+<section class="hero"><div class="w">
+  <div class="t"><h1 id="nx">Next deadline</h1><p id="nxp"></p><div class="cd" id="cd" role="timer"></div><div class="btns" id="nxb"></div></div>
+  <svg viewBox="0 0 600 440" role="img" aria-label="A study desk with a laptop, a lamp, books and a calendar showing the next due date">
+    <circle cx="330" cy="250" r="215" fill="#3a5be0"/>
+    <g><rect x="66" y="52" width="132" height="142" rx="10" fill="#14183a" opacity=".25" transform="translate(8 9)"/><rect x="66" y="52" width="132" height="142" rx="10" fill="#fff"/><path d="M66 62a10 10 0 0 1 10-10h112a10 10 0 0 1 10 10v30H66z" fill="#ff5a40"/><circle cx="98" cy="52" r="6" fill="#14183a"/><circle cx="166" cy="52" r="6" fill="#14183a"/>
+    <text id="cm" x="132" y="82" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="700" font-size="22" fill="#14183a"></text><text id="cday" x="132" y="169" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="700" font-size="74" fill="#14183a"></text></g>
+    <path d="M448 166L330 394H590L500 206z" fill="#ffd0d6" opacity=".28"/>
+    <path d="M552 392V250L478 150" fill="none" stroke="#14183a" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="M436 158l52-54 38 36-46 56z" fill="#ff5a40"/><path d="M507 122l19 18-46 56-16-14z" fill="#d63f28"/><circle cx="552" cy="250" r="10" fill="#ffd0d6"/><rect x="512" y="380" width="80" height="14" rx="7" fill="#14183a"/>
+    <rect x="196" y="196" width="250" height="172" rx="14" fill="#14183a"/><rect x="209" y="209" width="224" height="146" rx="5" fill="#fff"/>
+    <g stroke="#2142c7" stroke-width="4"><path d="M321 236L271 278M321 236L371 278M271 278L243 322M271 278L299 322M371 278L343 322M371 278L399 322"/></g><g fill="#2142c7"><circle cx="321" cy="236" r="13"/><circle cx="271" cy="278" r="11"/><circle cx="371" cy="278" r="11"/></g><g fill="#ff5a40"><rect x="231" y="311" width="24" height="24" rx="5"/><rect x="331" y="311" width="24" height="24" rx="5"/></g><g fill="#ffb3bd"><rect x="287" y="311" width="24" height="24" rx="5"/><rect x="387" y="311" width="24" height="24" rx="5"/></g>
+    <path d="M168 368h306l20 26H148z" fill="#cddaff"/><path d="M148 394h346l-6 6H154z" fill="#8fa6ee"/><rect x="286" y="374" width="70" height="10" rx="4" fill="#8fa6ee"/>
+    <rect x="34" y="368" width="112" height="26" rx="4" fill="#ff5a40"/><rect x="44" y="373" width="102" height="16" fill="#fff"/><rect x="26" y="342" width="106" height="26" rx="4" fill="#ffd0d6"/><rect x="26" y="347" width="96" height="16" fill="#fff"/><rect x="40" y="316" width="98" height="26" rx="4" fill="#14183a"/><rect x="50" y="321" width="88" height="16" fill="#fff"/>
+    <rect x="-3000" y="394" width="6600" height="46" fill="#14183a"/><rect x="-3000" y="394" width="6600" height="7" fill="#ff5a40"/>
+  </svg>
+</div></section>
+<style>
+.prog{background:var(--pink);color:#14183a}
+.prog .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;padding-block:18px}
+.prog b{font:700 24px Gabarito,sans-serif}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--link);border-radius:6px}
+.prog .bar{background:#fff}.prog .bar i{background:#2142c7}
+@media(max-width:560px){.prog .w{grid-template-columns:minmax(0,1fr)}}
+/* TP rows, used on every view */
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding-block:8px;border-top:1px solid var(--line);min-height:68px}
+li:last-child{border-bottom:1px solid var(--line)}
+li label{display:grid;place-items:center;width:48px;height:48px;cursor:pointer}
+li input{appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--mute);border-radius:7px;cursor:pointer;background:var(--bg)}
+li input:hover{border-color:var(--link)}li input:disabled{cursor:default;opacity:.6}
+li input:checked{border-color:#2142c7;background:#2142c7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l5 5L19 7' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+li a{font-weight:600;font-size:17px;color:var(--ink)}li a:hover{color:var(--link)}
+li small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.st{text-align:right;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}.st b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.late b{color:var(--late)}.soon b{color:var(--link)}.off a{text-decoration:line-through;color:var(--mute)}
+@media(max-width:600px){li{grid-template-columns:48px minmax(0,1fr)}.st{grid-column:2;text-align:left}.st b{display:inline;margin-right:8px}}
+</style>
+<section class="prog"><div class="w"><b id="pt"></b><div class="bar"><i id="pb"></i></div></div></section>
+<style>#late h2{margin-bottom:6px}#late p{color:var(--mute);margin-bottom:18px;max-width:62ch}</style>
+<section class="band w" id="late"><h2 id="lh"></h2><p>The platform still shows an "Add submission" button for these, but the teacher decides whether late work counts.</p><ul id="ll"></ul></section>
+<style>
+#modules{background:var(--soft);scroll-margin-top:64px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px}
+.card{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);text-decoration:none;border-radius:14px;overflow:hidden;transition:transform .18s}
+.card:hover{transform:translateY(-4px)}.card:hover h3{color:var(--link)}
+.card>div{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1;gap:6px}
+.card h3{font-size:21px}.card p{color:var(--mute);font-size:15px;margin-bottom:auto;padding-bottom:10px}.card p b{color:var(--late);font-weight:600}.card .bar{height:8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card:first-child{grid-column:1/-1}.card:first-child svg{max-height:240px}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.nt{margin-top:24px;color:var(--mute)}
+</style>
+<section id="modules"><div class="w band"><h2>Modules</h2><div class="grid" id="grid"></div>
+<p class="nt">No TP posted yet in <a href="https://elearn.supmti.ac.ma/course/view.php?id=4220" target="_blank" rel="noopener">Interconnexion des réseaux (CCNA 3/4)</a> and <a href="https://elearn.supmti.ac.ma/course/view.php?id=4519" target="_blank" rel="noopener">Développement distribué (XML)</a>.</p></div></section>
+</div>
+
+<style>
+.mh{background:var(--cob);color:#fff}
+.mh .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:center;padding-block:28px}
+.mh h1{font-size:clamp(32px,4.6vw,50px)}.mh p{margin:12px 0 20px;font-size:18px}.mh svg{border-radius:14px}
+@media(max-width:760px){.mh .w{grid-template-columns:minmax(0,1fr)}.mh svg{order:-1;max-height:200px}}
+.grp{margin-bottom:36px}.grp h2{font-size:24px;margin-bottom:12px}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.pn a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+</style>
+<div id="v-mod" hidden></div>
+
+<style>
+.lh{padding-top:clamp(28px,4vw,48px)}.lh h1{font-size:clamp(32px,4.6vw,48px)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#q{flex:1 1 260px;min-height:48px;padding:0 16px;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px}#q:focus{border-color:var(--link);outline:0}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+#chips a{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:0 14px;border-radius:10px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:500}
+#chips a[aria-current]{background:#2142c7;color:#fff}
+#res{padding-block:28px 56px}#res .grp h2 a{color:inherit;text-decoration:none}#res .grp h2 a:hover{color:var(--link)}
+</style>
+<div id="v-list" hidden><div class="w lh"><h1 id="lt">All TPs</h1><div class="tools"><input id="q" type="search" placeholder="Search a TP or module" aria-label="Search a TP or module" autocomplete="off"><div id="chips"></div></div></div><div class="w" id="res"></div></div>
+
+<style>
+footer{background:#14183a;color:#d6dcf7}footer .w{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding-block:36px}
+footer a{color:#fff}footer p{max-width:60ch;font-size:15px}footer p+p{margin-top:8px}footer div div:last-child a{display:flex;align-items:center;min-height:40px}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;padding:14px 18px;border-radius:10px;background:var(--tom);color:#14183a;font-weight:600;z-index:9}#msg:empty{display:none}
+@media(max-width:600px){footer .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer><div class="w"><div><p>Statuses were read from the SUPMTI platform on 27 December 2026. New TPs and new submissions do not appear here by themselves.</p><p>Ticks are saved in this browser only. This is a personal page, not an official SUPMTI site.</p></div><div><a href="https://elearn.supmti.ac.ma/my/courses.php" target="_blank" rel="noopener">Open SUPMTI e-learning</a><a href="#no-box">TPs with no submission box</a><a href="#submitted">Submitted TPs</a></div></div></footer>
+<div id="msg" role="status"></div>
+<script>
+{
+const H='https://elearn.supmti.ac.ma/', DAY=864e5, $=i=>document.getElementById(i);
+const C='#2142c7',P='#ffd0d6',R='#ff5a40',W='#fff',K='#14183a',B='#cddaff';
+const svg=(bg,s)=>`<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="${bg}"/>${s}</svg>`;
+const rr=(x,y,w,h,f,r=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const tx=(x,y,s,f,t)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="700">${t}</text>`;
+const ln=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const L1=[50,90,130],L2=[30,70,110,150];
+const ART={
+ ia:svg(P,L1.map(a=>L2.map(b=>ln(`M70 ${a}L160 ${b}`,C,2)+(ln(`M160 ${b}L250 90`,C,2))).join('')).join('')+ln('M70 90L160 70L250 90',R,6)+L1.map(y=>ci(70,y,14,C)).join('')+L2.map(y=>ci(160,y,14,y===70?R:W)).join('')+ci(250,90,24,K)+ln('M240 91l7 7 13-15',P,5)),
+ tic:svg(B,ln('M160 36L100 84M160 36L220 84M100 84L66 134M100 84L134 134M220 84L186 134M220 84L254 134',K,4)+ci(160,36,18,C)+ci(100,84,14,C)+ci(220,84,14,C)+[[66,'A',R],[134,'R',W],[186,'B',W],[254,'E',W]].map(([x,t,f])=>rr(x-19,118,38,38,f,8)+tx(x,146,25,K,t)).join('')+[[121,56,0],[200,56,1],[74,106,0],[126,106,1]].map(([x,y,t])=>tx(x,y,18,C,t)).join('')),
+ big:svg(C,[40,130,220].map((x,i)=>rr(x,26,62,134,K,8)+[0,1,2,3].map(j=>rr(x+9,36+j*30,44,22,(i+j)%3===0?R:(i+j)%3===1?P:B,4)).join('')).join('')+ln('M102 92h28M192 92h28',W,5)),
+ net:svg(P,ln('M88 104C88 160 40 130 30 180M128 104C128 150 120 150 116 180M192 104C192 150 206 150 210 180M232 104C232 160 282 130 292 180',C,7)+rr(40,48,240,64,K,10)+[0,1,2,3,4,5].map(i=>rr(62+i*36+(i>2?-4:0),74,26,26,[0,1,3,4].includes(i)?B:'#4a5178',4)).join('')+ci(58,64,4,R)+ci(72,64,4,P)),
+ cry:svg(B,ln('M124 84V60a36 36 0 0 1 72 0v24',K,15)+rr(100,80,120,82,C,14)+`<path d="M160 80h46a14 14 0 0 1 14 14v54a14 14 0 0 1-14 14h-46z" fill="${K}" opacity=".22"/>`+ci(160,112,13,P)+rr(154,114,12,30,P,5)+ln('M20 122h62M238 122h62',R,8)),
+ mob:svg(C,rr(116,14,94,190,K,16)+rr(124,28,78,170,W,6)+rr(132,38,62,30,B)+[80,104,128,152].map((y,i)=>rr(132,y,16,16,i%2?P:R,4)+rr(154,y+4,i%2?30:38,7,B,3)).join('')+rr(186,48,96,42,P,12)+ci(204,69,8,R)+rr(220,60,48,6,K,3)+rr(220,72,32,6,K,3)),
+ atb:svg(P,[0,1,2,3,4].map(c=>[0,1,2,3].map(r=>rr(50+c*46,28+r*33,40,27,c===2?R:r===0?C:W,4)).join('')).join('')+rr(137,22,48,138,'none',7).replace('/>',` stroke="${K}" stroke-width="4"/>`)),
+ fr:svg(B,`<path d="M160 52C130 32 80 32 48 44v104c32-12 82-12 112 8z" fill="${W}"/><path d="M160 52c30-20 80-20 112-8v104c-32-12-82-12-112 8z" fill="${P}"/>`+ln('M160 52v104',K,4)+tx(104,118,62,C,'é')+tx(216,118,62,K,'ç')),
+ en:svg(P,`<path d="M44 34h120a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H92l-26 24v-24H44a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14z" fill="${C}"/><path d="M196 72h80a14 14 0 0 1 14 14v42a14 14 0 0 1-14 14h-6v22l-24-22h-50a14 14 0 0 1-14-14V86a14 14 0 0 1 14-14z" fill="${K}"/>`+tx(104,84,36,W,'Hello')+tx(236,119,34,P,'Yes?'))
+};
+// status: todo = box open, nothing sent | box = file only | sent = submitted
+const M=[
+ ['ia',"Techniques d'intelligence artificielle",4522,[
+  [47373,'todo','Rendu #2','TP Chapitre 3, utilisation pratique de ChatGPT','2027-01-02T00:00Z'],
+  [46976,'sent','TP 1','','2026-12-26T00:00Z']]],
+ ['tic',"Théorie de l'information et codage",4095,[
+  [46574,'todo','Exercice de LZW','Séance 9','2026-12-14T21:40Z'],
+  [44757,'todo','Exercice Huffman 2','Séance 6, entropie et code de Huffman','2026-11-16T21:15Z'],
+  [44295,'todo','Exercice de codage de Huffman','Séance 5','2026-11-09T21:00Z'],
+  [43817,'todo',"Exercice de l'entropie",'Séance 4','2026-11-02T21:30Z'],
+  [43440,'todo','Exercice','Séance 3, no instructions on its page','2026-10-26T20:16Z'],
+  [42644,'todo','Devoir N1','Séance 1, numérisation','2026-10-12T21:22Z'],
+  [45205,'sent','Exercice Fano-Shannon','Séance 7','2026-11-23T21:30Z'],
+  [46091,'sent','Contrôle N1','Séance 8','2026-12-07T21:40Z']]],
+ ['big','Introduction à la Big Data',4185,[
+  [43723,'box','TP1','Séance 3'],[44588,'box','TP2','Séance 4'],[45014,'box','TP3','Séance 5'],
+  [44587,'box','TD1','Séance 4'],[45524,'box','TD YARN','Séance 6']]],
+ ['net','Administration réseaux',4162,[
+  [44514,'box','TP DHCP',''],[44963,'box','TP DNS Pi-hole',''],[45890,'box','TP SNMP',''],
+  [45385,'sent','Contrôle','','2026-11-26T21:10Z']]],
+ ['cry','Cryptographie',4506,[[46809,'box','TP VPN','WireGuard vs OpenVPN']]],
+ ['mob','Développement mobile',4122,[
+  [43068,'box','TP1','20 October'],[43497,'box','Activité 4','27 October'],
+  [43897,'box','Activité Intent','3 November'],[43899,'box','Atelier 3','3 November'],
+  [43906,'box','Atelier Notifications','3 November'],[44366,'box','Atelier Image Audio','10 November'],
+  [44381,'box','Atelier Vidéo','10 November'],[44812,'box','Atelier ListView','17 November'],
+  [44832,'box','Atelier Liste Image','17 November'],[44840,'box','Atelier CardView','17 November'],
+  [45262,'box','Atelier Menu','24 November'],[45266,'box','Atelier SQLite','24 November']]],
+ ['atb','Analyse et traitements du Big Data',4502,[
+  [46901,'sent','Rapport TP1','Séance 2','2026-12-24T00:00Z'],[47334,'sent','Rapport TP3','Séance 3','2027-01-01T00:00Z']]],
+ ['fr','Français III',4487,[[46237,'sent','Devoir 1','','2026-12-14T00:00Z']]],
+ ['en','Anglais III',4144,[[45763,'sent','Exam, session normale','','2026-12-02T20:25Z']]]
+];
+const T=[['to-submit','To submit','todo'],['no-box','No submission box','box'],['submitted','Submitted','sent'],['all','All TPs','']];
+const all=M.flatMap(m=>m[3]), done={}; const ready=true, KEY='tp-tracker-done';
+const load=()=>{for(const k in done)delete done[k];try{Object.assign(done,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}};
+load();
+const fmt=(d,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...o}).format(new Date(d));
+const when=d=>fmt(d,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const days=n=>n+(n===1?' day':' days'), fin=x=>x[1]==='sent'||!!done[x[0]], open=x=>x[1]==='todo'&&!done[x[0]], late=x=>open(x)&&new Date(x[4])<=Date.now();
+const url=x=>`${H}mod/${x[1]==='box'?'resource':'assign'}/view.php?id=${x[0]}`, ext='target="_blank" rel="noopener"';
+const modOf=x=>M.find(m=>m[3].includes(x));
+
+function state(x){
+  if(x[1]==='sent')return ['','Submitted','due '+when(x[4])];
+  if(done[x[0]])return ['','Done','ticked by you'];
+  if(x[1]==='box')return ['','Not ticked','nothing to upload'];
+  const d=new Date(x[4])-Date.now();
+  return d>0?['soon',d<DAY?'Less than a day left':days(Math.floor(d/DAY))+' left','due '+when(x[4])]:['late',days(Math.floor(-d/DAY))+' late','was due '+when(x[4])];
+}
+const row=(x,v,mod)=>{const [c,a,b]=state(x),sub=[mod?modOf(x)[1]:'',x[3]].filter(Boolean).join(', ');
+  return `<li class="${done[x[0]]?'off':''}"><label><input type="checkbox" id="${v}${x[0]}" data-id="${x[0]}" aria-label="Done: ${x[2]}" ${fin(x)?'checked':''} ${x[1]==='sent'||!ready?'disabled':''}></label><div><a href="${url(x)}" ${ext}>${x[2]}</a>${sub?`<small>${sub}</small>`:''}</div><div class="st ${c}"><b>${a}</b>${b}</div></li>`};
+const pct=l=>Math.round(l.filter(fin).length/l.length*100);
+
+function clock(){
+  const n=all.filter(x=>open(x)&&!late(x)).sort((a,b)=>new Date(a[4])-new Date(b[4]))[0];
+  if(!n){$('nx').textContent='No upcoming deadline';$('nxp').textContent=all.some(late)?'Only late work is left to submit.':'Everything with a submission box is done.';$('cd').innerHTML='';$('nxb').innerHTML='<a class="btn" href="#all">See all TPs</a>';$('cm').textContent=fmt(Date.now(),{month:'short'});$('cday').textContent=fmt(Date.now(),{day:'numeric'});return}
+  const d=new Date(n[4]), ms=d-Date.now(), mid=d.getUTCHours()+d.getUTCMinutes()===0;
+  $('nx').textContent=n[2]+' is due next';
+  $('nxp').textContent=modOf(n)[1]+'. Due '+when(d)+(mid?', so finish it by the evening of '+fmt(d-1,{day:'numeric',month:'long'})+'.':'.');
+  $('cd').innerHTML=[[Math.floor(ms/DAY),'days'],[Math.floor(ms%DAY/36e5),'hours'],[Math.floor(ms%36e5/6e4),'minutes']].map(([v,t])=>`<div><b>${v}</b>${t}</div>`).join('');
+  const b=`<a class="btn" id="nxa" href="${url(n)}" ${ext}>Open on SUPMTI</a><a class="btn g" href="#m-${modOf(n)[0]}">See the module</a>`;
+  if($('nxb').dataset.n!==String(n[0])){$('nxb').innerHTML=b;$('nxb').dataset.n=n[0]}
+  $('cm').textContent=fmt(d,{month:'short'});$('cday').textContent=fmt(d,{day:'numeric'});
+}
+function home(){
+  clock(); const f=all.filter(fin).length, l=all.filter(late);
+  $('pt').textContent=`${f} of ${all.length} TPs finished`;$('pb').style.width=pct(all)+'%';
+  $('late').hidden=!l.length;$('lh').textContent=l.length+' late';$('ll').innerHTML=l.map(x=>row(x,'h',1)).join('');
+  $('grid').innerHTML=M.map(m=>{const t=m[3],o=t.filter(x=>open(x)&&!late(x)).length,la=t.filter(late).length,b=t.filter(x=>x[1]==='box'&&!fin(x)).length;
+    return `<a class="card" id="c-${m[0]}" href="#m-${m[0]}">${ART[m[0]]}<div><h3>${m[1]}</h3><p>${[o?o+' to submit':'',la?`<b>${la} late</b>`:'',b?b+' not ticked':''].filter(Boolean).join(', ')||'All finished'}</p><div class="bar" role="img" aria-label="${pct(t)}% finished"><i style="width:${pct(t)}%"></i></div></div></a>`}).join('');
+}
+function mod(m){
+  const i=M.indexOf(m), p=M[(i+M.length-1)%M.length], n=M[(i+1)%M.length], f=m[3].filter(fin).length;
+  $('v-mod').innerHTML=`<div class="mh"><div class="w"><div><h1>${m[1]}</h1><p>${f} of ${m[3].length} finished</p><a class="btn" href="${H}course/view.php?id=${m[2]}" ${ext}>Open the course</a></div>${ART[m[0]]}</div></div><div class="w band">`+
+   [['todo','To submit'],['box','No submission box'],['sent','Submitted']].map(([s,t])=>{const r=m[3].filter(x=>x[1]===s);return r.length?`<div class="grp"><h2>${t}</h2><ul>${r.map(x=>row(x,'m')).join('')}</ul></div>`:''}).join('')+
+   `<div class="pn"><a href="#m-${p[0]}">← ${p[1]}</a><a href="#m-${n[0]}">${n[1]} →</a></div></div>`;
+}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function list(f){
+  const q=norm($('q').value.trim());
+  $('lt').textContent=f[1];
+  $('chips').innerHTML=T.map(t=>`<a id="f-${t[0]}" href="#${t[0]}" ${t===f?'aria-current="page"':''}>${t[1]} <b>${all.filter(x=>!t[2]||x[1]===t[2]&&(t[2]==='sent'||!done[x[0]])).length}</b></a>`).join('');
+  $('res').innerHTML=M.map(m=>{const r=m[3].filter(x=>(!f[2]||x[1]===f[2])&&(!q||norm(m[1]+' '+x[2]+' '+x[3]).includes(q)));
+    return r.length?`<div class="grp"><h2><a href="#m-${m[0]}">${m[1]}</a></h2><ul>${r.map(x=>row(x,'l')).join('')}</ul></div>`:''}).join('')||'<p>No TP matches that search here. Try "All TPs" or another word.</p>';
+}
+function draw(){
+  const h=location.hash.slice(1), m=M.find(x=>'m-'+x[0]===h), f=T.find(t=>t[0]===h), a=document.activeElement?.id;
+  $('v-home').hidden=!!(m||f);$('v-mod').hidden=!m;$('v-list').hidden=!f;
+  m?mod(m):f?list(f):home();
+  for(const k of ['home','to-submit','modules','all']){const on=m?k==='modules':f?k===h||(k==='all'&&h!=='to-submit'):k===(h==='modules'?h:'home');on?$('nav-'+k).setAttribute('aria-current','page'):$('nav-'+k).removeAttribute('aria-current')}
+  if(a&&document.activeElement?.id!==a)$(a)?.focus({preventScroll:true});
+}
+document.addEventListener('change',e=>{
+  const id=e.target.dataset?.id; if(!id)return;
+  const v=e.target.checked, old=!!done[id]; done[id]=v; draw(); $('msg').textContent='';
+  try{ localStorage.setItem(KEY,JSON.stringify(done)); }
+  catch{ done[id]=old; draw(); $('msg').textContent='That tick was not saved. This browser is blocking saved data.'; }
+});
+$('q').addEventListener('input',draw);
+addEventListener('hashchange',()=>{draw();location.hash==='#modules'?$('modules').scrollIntoView():scrollTo(0,0)});
+draw(); if(location.hash==='#modules')$('modules').scrollIntoView();
+setInterval(()=>{if(!document.hidden&&!$('v-home').hidden)clock()},3e4);
+addEventListener('storage',e=>{if(e.key===KEY){load();draw()}});
+}
+</script>
+</body>
+</html>
