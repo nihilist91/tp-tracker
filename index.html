@@ -173,31 +173,31 @@ fr:{loc:'fr-FR',nav:["Aujourd'hui",'À rendre','Modules','Tout'],title:'TP track
  week:'La semaine',weekP:"Horaires habituels, déduits des enregistrements de décembre. Un prof peut déplacer ou annuler un cours. Quand la page du cours est créée, son lien apparaît ici.",
  lateP:"Déjà rendu ? Cochez-le et il quitte cette liste. Un dépôt en retard est peut-être encore possible, mais c'est le prof qui décide s'il compte.",
  f1:"Fait par un étudiant pour le groupe. Ce n'est pas un site officiel de SUPMTI.",f2:'Vos coches restent dans ce navigateur. Personne d\'autre ne les voit.',f3:'Ouvrir SUPMTI e-learning',f4:'TP sans dépôt',f5:'Finis',copy:'Copier mes coches vers un autre appareil',
- chk:d=>`Dernière vérification le ${d}. Les nouveaux TP et les pages de cours s'ajoutent tout seuls, en général dans l'heure.`,
+ chk:d=>`Dernière vérification le ${d}. Les nouveaux TP, examens et pages de cours s'ajoutent tout seuls, en général dans l'heure.`,
  none:"Pas de cours aujourd'hui",over:"Plus de cours aujourd'hui",live:t=>`C'est l'heure du cours, d'habitude ${t}.`,today:t=>`Aujourd'hui, d'habitude ${t}.`,extra:"Nouvelle page de cours aujourd'hui.",next:(n,d,t)=>`Prochain cours : <strong>${n}</strong>, ${d} ${t}.`,tom:'demain',also:x=>`Aussi : ${x}.`,
  ready:'La page du cours est prête.',wait:"La page du cours n'est pas encore là. Elle arrive souvent juste avant le début.",noT:"Pas encore d'horaires. Ils s'affichent dès qu'une page de cours est ajoutée.",
  at:t=>t.startsWith('about ')?'vers '+t.slice(6).replace(':00','h').replace(':','h'):'à '+t.replace(':','h'),clock:t=>t.replace(/^about /,'vers ').replace(':00','h').replace(':','h'),
  join:'Rejoindre le cours',tpage:'Page du cours du jour',npage:'Nouvelle page de cours',last:d=>`Dernier cours, ${d}`,course:'Ouvrir le module',free:'Pas de cours',now:"Aujourd'hui",
- nextH:'Prochains TP à rendre',nil:"Rien à rendre pour l'instant.",lateLink:n=>n===1?'Voir le TP en retard':`Voir les ${n} TP en retard`,inD:n=>n?`${n} jour${n>1?'s':''}`:"Aujourd'hui",
+ nextH:'À venir',nil:"Rien à rendre pour l'instant, et pas d'examen annoncé.",lateLink:n=>n===1?'Voir le TP en retard':`Voir les ${n} TP en retard`,inD:n=>n?`${n} jour${n>1?'s':''}`:"Aujourd'hui",
  mid:d=>`${d} avant minuit`,atH:(d,t)=>`${d} à ${t.replace(':','h')}`,lateN:n=>`${n} TP en retard`,moreN:n=>n===1?"Afficher l'autre":`Afficher les ${n} autres`,less:'Afficher moins',
  dLate:n=>n?`${n} jour${n>1?'s':''} de retard`:"En retard d'aujourd'hui",dLeft:n=>n?`Encore ${n} jour${n>1?'s':''}`:"Dernier jour",due:d=>`à rendre ${d}`,was:d=>`date limite : ${d}`,done:'Fini',by:'coché par vous',todo:'À faire',nobox:'pas de dépôt',tosub:'À rendre',nodue:'pas de date limite',
- pt:(f,n)=>`${f} fini${f>1?'s':''} sur ${n}, TP et examens. Ouvrez un cahier pour voir le détail.`,cS:n=>`${n} à rendre`,cL:n=>`${n} en retard`,cB:n=>`${n} à faire`,all:'Tout est fini',fin:(f,n)=>`${f} sur ${n} fini${f>1?'s':''}`,exam:d=>`passé le ${d}`,qz:'test en ligne',when:(d,t)=>`Cours le ${d} ${t}`,
- noTP:'Rien à suivre pour le moment en ',and:' et ',gBox:'Avec dépôt sur SUPMTI',gNo:'Sans dépôt',gEx:'Examens et tests',nt:'Pas coché',cE:n=>`${n} examen${n>1?'s':''} à cocher`,tabs:['À rendre','Sans dépôt','Examens','Finis','Tout'],search:'Chercher un TP, un examen ou un module',no0:'Rien ne correspond ici. Essayez « Tout » ou un autre mot.',no1:'Rien ici pour le moment.',
+ pt:(f,n)=>`${f} fini${f>1?'s':''} sur ${n}, TP et examens. Ouvrez un cahier pour voir le détail.`,cS:n=>`${n} à rendre`,cL:n=>`${n} en retard`,cB:n=>`${n} à faire`,all:'Tout est fini',fin:(f,n)=>`${f} sur ${n} fini${f>1?'s':''}`,exam:d=>`passé le ${d}`,exF:d=>`fin : ${d}`,qz:'sans date',when:(d,t)=>`Cours le ${d} ${t}`,
+ noTP:'Rien à suivre pour le moment en ',and:' et ',gBox:'Avec dépôt sur SUPMTI',gNo:'Sans dépôt',gEx:'Examens et tests',nt:'Pas coché',cX:n=>`${n} examen${n>1?'s':''} à venir`,cE:n=>`${n} examen${n>1?'s':''} à cocher`,tabs:['À rendre','Sans dépôt','Examens','Finis','Tout'],search:'Chercher un TP, un examen ou un module',no0:'Rien ne correspond ici. Essayez « Tout » ou un autre mot.',no1:'Rien ici pour le moment.',
  ticked:'Marqué comme fini.',unticked:'Remis dans les TP à faire.',undo:'Annuler',blocked:'Ce navigateur bloque les données enregistrées.',imp:n=>`${n} coche${n>1?'s':''} ajoutée${n>1?'s':''} à ce navigateur.`,noTick:"Rien n'est coché pour l'instant.",copied:"Lien copié. Ouvrez-le sur l'autre appareil et gardez-le pour vous.",box:n=>`Fini : ${n}`},
 en:{loc:'en-GB',nav:['Today','To submit','Modules','All'],title:'SUPMTI TP tracker',
  week:'This week',weekP:'Usual times, worked out from the December recordings. A teacher can move or cancel a class. When the class page is created, its link shows here.',
  lateP:'Already sent one? Tick it and it leaves this list. A late upload may still be possible, but the teacher decides whether it counts.',
  f1:'Made by a student for the group. Not an official SUPMTI site.',f2:'Your ticks stay in this browser. Nobody else sees them.',f3:'Open SUPMTI e-learning',f4:'TPs with no submission box',f5:'Finished',copy:'Copy my ticks to another device',
- chk:d=>`Last checked on ${d}. New TPs and class pages are added by themselves, usually within an hour.`,
+ chk:d=>`Last checked on ${d}. New TPs, exams and class pages are added by themselves, usually within an hour.`,
  none:'No class today',over:'No more classes today',live:t=>`Class time now, usually ${t}.`,today:t=>`Today, usually ${t}.`,extra:'New class page today.',next:(n,d,t)=>`Next class: <strong>${n}</strong>, ${d} ${t}.`,tom:'tomorrow',also:x=>`Also: ${x}.`,
  ready:'The class page is ready.',wait:'The class page is not there yet. It often appears just before the start.',noT:'No class times yet. They appear here once a class page is added.',
  at:t=>t.startsWith('about ')?'around '+t.slice(6):'at '+t,clock:t=>t.replace(/^about /,'around '),
  join:'Join the class',tpage:"Today's class page",npage:'New class page',last:d=>`Last class, ${d}`,course:'Open the module',free:'No class',now:'Today',
- nextH:'Next TPs to submit',nil:'Nothing to submit right now.',lateLink:n=>n===1?'See the late TP':`See the ${n} late TPs`,inD:n=>n?`${n} day${n>1?'s':''}`:'Today',
+ nextH:'Coming up',nil:'Nothing to submit right now, and no exam announced.',lateLink:n=>n===1?'See the late TP':`See the ${n} late TPs`,inD:n=>n?`${n} day${n>1?'s':''}`:'Today',
  mid:d=>`${d} before midnight`,atH:(d,t)=>`${d} at ${t}`,lateN:n=>`${n} late TP${n>1?'s':''}`,moreN:n=>`Show ${n} more`,less:'Show fewer',
  dLate:n=>n?`${n} day${n>1?'s':''} late`:'Late since today',dLeft:n=>n?`${n} day${n>1?'s':''} left`:'Last day',due:d=>`due ${d}`,was:d=>`was due ${d}`,done:'Finished',by:'ticked by you',todo:'To do',nobox:'no submission box',tosub:'To submit',nodue:'no due date',
- pt:(f,n)=>`${f} of ${n} finished, TPs and exams. Open a notebook to see what is in it.`,cS:n=>`${n} to submit`,cL:n=>`${n} late`,cB:n=>`${n} to do`,all:'All finished',fin:(f,n)=>`${f} of ${n} finished`,exam:d=>`was on ${d}`,qz:'online test',when:(d,t)=>`Class on ${d} ${t}`,
- noTP:'Nothing to track yet in ',and:' and ',gBox:'With a submission box',gNo:'No submission box',gEx:'Exams and tests',nt:'Not ticked',cE:n=>`${n} exam${n>1?'s':''} to tick`,tabs:['To submit','No submission box','Exams','Finished','All'],search:'Search a TP, exam or module',no0:'Nothing matches here. Try "All" or another word.',no1:'Nothing here yet.',
+ pt:(f,n)=>`${f} of ${n} finished, TPs and exams. Open a notebook to see what is in it.`,cS:n=>`${n} to submit`,cL:n=>`${n} late`,cB:n=>`${n} to do`,all:'All finished',fin:(f,n)=>`${f} of ${n} finished`,exam:d=>`was on ${d}`,exF:d=>`ends ${d}`,qz:'no date',when:(d,t)=>`Class on ${d} ${t}`,
+ noTP:'Nothing to track yet in ',and:' and ',gBox:'With a submission box',gNo:'No submission box',gEx:'Exams and tests',nt:'Not ticked',cX:n=>`${n} exam${n>1?'s':''} coming`,cE:n=>`${n} exam${n>1?'s':''} to tick`,tabs:['To submit','No submission box','Exams','Finished','All'],search:'Search a TP, exam or module',no0:'Nothing matches here. Try "All" or another word.',no1:'Nothing here yet.',
  ticked:'Marked as finished.',unticked:'Moved back to do.',undo:'Undo',blocked:'This browser is blocking saved data.',imp:n=>`${n} tick${n>1?'s':''} added to this browser.`,noTick:'Nothing is ticked yet.',copied:'Link copied. Open it on your other device and keep it for yourself.',box:n=>`Finished: ${n}`}};
 let L; try{L=localStorage.getItem(LK)}catch{} if(!S[L])L=/^en/i.test(navigator.language||'')?'en':'fr';
 let T=S[L];
@@ -212,7 +212,7 @@ let M=[], WK=[], all=[], CK='', done={};
 const load=()=>{done={};try{Object.assign(done,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}}, save=()=>localStorage.setItem(KEY,JSON.stringify(done));
 const ymd=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d:'2026-01-01';
 function use(d){ // names come from the platform, so escape them
-  M=d.modules.map(m=>[esc(m.code),esc(m.name),+m.id,m.tps.map(t=>[+t[0],t[1]==='todo'?'todo':'box',esc(t[2]),esc(t[3]),t[4]&&!isNaN(new Date(t[4]))?t[4]:null,/^(folder|url|page)$/.test(t[5])?t[5]:'resource']),m.page?[+m.page[0],ymd(m.page[1])]:null]);
+  M=d.modules.map(m=>[esc(m.code),esc(m.name),+m.id,m.tps.map(t=>[+t[0],/^(todo|exam)$/.test(t[1])?t[1]:'box',esc(t[2]),esc(t[3]),t[4]&&!isNaN(new Date(t[4]))?t[4]:null,/^(folder|url|page|assign|quiz)$/.test(t[5])?t[5]:'resource']),m.page?[+m.page[0],ymd(m.page[1])]:null]);
   for(const m of M)for(const x of ADD[m[2]]||[])if(!m[3].some(t=>t[0]===x[0]))m[3].push(x);
   all=M.flatMap(m=>m[3]); CK=ymd(d.checked);
   WK=d.slots.map(([w,s,l,c,t])=>{const m=M.find(x=>x[2]===c);return m&&{w:+w,s:+s,e:+s+ +l,m,t:esc(t)}}).filter(Boolean);
@@ -231,7 +231,7 @@ const FL=[['to-submit','todo'],['no-box','box'],['exams','exam'],['finished','fi
 /* ---------- pieces ---------- */
 let just=0, wide=false;
 function state(x){
-  if(fin(x))return ['',T.done,T.by]; if(x[1]==='exam')return ['',T.nt,x[4]?T.exam(fmt(x[4],{day:'numeric',month:'long'})):T.qz]; if(x[1]==='box')return ['',T.todo,T.nobox]; if(!x[4])return ['',T.tosub,T.nodue];
+  if(fin(x))return ['',T.done,T.by]; if(x[1]==='exam')return x[4]&&new Date(x[4])>Date.now()?['',T.dLeft(Math.floor((new Date(x[4])-Date.now())/DAY)),T.exF(D(x[4],SH))]:['',T.nt,x[4]?T.exam(fmt(x[4],{day:'numeric',month:'long'})):T.qz]; if(x[1]==='box')return ['',T.todo,T.nobox]; if(!x[4])return ['',T.tosub,T.nodue];
   const d=new Date(x[4])-Date.now(); return d>0?['',T.dLeft(Math.floor(d/DAY)),T.due(D(x[4],SH))]:['late',T.dLate(Math.floor(-d/DAY)),T.was(D(x[4],SH))];
 }
 const VAR=';--cc:light-dark(var(--c),color-mix(in oklab,var(--c) 88%,#120f26));--oc:var(--on);--dk:oklch(from var(--cc) calc(l - .13) c h)';
@@ -256,8 +256,8 @@ function today(){
     const l2=k?'':rest.length?T.also(rest.map(y=>y.m[1]+(y.t?' '+T.at(y.t):'')).join(', ')):nw?T.ready:T.wait;
     $('day').innerHTML=date+`<h1>${k?(t.length?T.over:T.none):m[1]}</h1><p class="l">${l1}</p>${l2?`<p class="l">${l2}</p>`:''}<div class="btns">${nw?plink(c,k,'btn go','id="dls"')+mod(''):mod(' go')+plink(c,k,'btn','id="dls"')}</div>`;
   }
-  const up=all.filter(x=>open(x)&&x[4]&&!late(x)).sort((a,b)=>new Date(a[4])-new Date(b[4])).slice(0,3), l=all.filter(late).length;
-  $('next').innerHTML=`<h2>${T.nextH}</h2>`+(up.length?`<ul class="nx">${up.map((x,i)=>`<li><div><a id="n${x[0]}" href="${url(x)}" ${ext}>${x[2]}</a><small>${nb(modOf(x))}${modOf(x)[1]}</small><small>${cap(D(x[4],LG))}</small></div><span class="in">${T.inD(Math.floor((new Date(x[4])-Date.now())/DAY))}${i?'':'<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M70 3C40-1 6 4 3 19c-3 14 24 19 50 18 26 0 45-7 44-19C96 6 66 1 34 6"/></svg>'}</span></li>`).join('')}</ul>`:`<p class="l">${T.nil}</p>`)+(l?`<div class="btns"><a class="btn" id="nl" href="#to-submit">${T.lateLink(l)}</a></div>`:'');
+  const up=all.filter(x=>x[1]!=='box'&&!fin(x)&&x[4]&&new Date(x[4])>Date.now()).sort((a,b)=>new Date(a[4])-new Date(b[4])).slice(0,3), l=all.filter(late).length;
+  $('next').innerHTML=`<h2>${T.nextH}</h2>`+(up.length?`<ul class="nx">${up.map((x,i)=>`<li><div><a id="n${x[0]}" href="${url(x)}" ${ext}>${x[2]}</a><small>${nb(modOf(x))}${modOf(x)[1]}</small><small>${x[1]==='exam'?cap(T.exF(D(x[4],LG))):cap(D(x[4],LG))}</small></div><span class="in">${T.inD(Math.floor((new Date(x[4])-Date.now())/DAY))}${i?'':'<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M70 3C40-1 6 4 3 19c-3 14 24 19 50 18 26 0 45-7 44-19C96 6 66 1 34 6"/></svg>'}</span></li>`).join('')}</ul>`:`<p class="l">${T.nil}</p>`)+(l?`<div class="btns"><a class="btn" id="nl" href="#to-submit">${T.lateLink(l)}</a></div>`:'');
   $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>{const k=(d-w+7)%7;return `<div class="${k?'':'on'}"><h3>${k?cap(wdn(d)):T.now}</h3>${WK.filter(c=>c.w===d).concat(k?[]:X).map(c=>`<article style="${col(c.m)+VAR}">${c.t?`<b>${T.clock(c.t)}</b>`:''}<a class="m" href="#m-${c.m[0]}">${c.m[1]}</a>${plink(c,k,'l')}</article>`).join('')||`<small>${T.free}</small>`}</div>`}).join('');
 }
 function home(){
@@ -265,8 +265,8 @@ function home(){
   $('late').hidden=!l.length; $('lh').textContent=T.lateN(l.length); $('ll').innerHTML=(wide?l:l.slice(0,4)).map(x=>row(x,'h',1)).join('');
   $('more').hidden=l.length<5; $('more').textContent=wide?T.less:T.moreN(l.length-4); $('more').setAttribute('aria-expanded',wide);
   $('pt').textContent=T.pt(f,all.length);
-  $('grid').innerHTML=M.filter(m=>m[3].length).map(m=>{const t=m[3],o=t.filter(x=>open(x)&&!late(x)).length,la=t.filter(late).length,b=t.filter(x=>x[1]==='box'&&!fin(x)).length,ex=t.filter(x=>x[1]==='exam'&&!fin(x)).length,n=t.filter(fin).length;
-    return `<a class="cv" id="c-${m[0]}" href="#m-${m[0]}" style="${col(m)+VAR}"><div class="lb"><h3 lang="fr">${m[1]}</h3></div><p>${[o?T.cS(o):'',la?T.cL(la):'',b?T.cB(b):'',ex?T.cE(ex):''].filter(Boolean).join(', ')||T.all}</p><div class="mt" role="img" aria-label="${T.fin(n,t.length)}">${t.map((_,i)=>`<i class="${i<n?'d':''}"></i>`).join('')}</div></a>`}).join('');
+  $('grid').innerHTML=M.filter(m=>m[3].length).map(m=>{const t=m[3],o=t.filter(x=>open(x)&&!late(x)).length,la=t.filter(late).length,b=t.filter(x=>x[1]==='box'&&!fin(x)).length,ec=t.filter(x=>x[1]==='exam'&&!fin(x)&&x[4]&&new Date(x[4])>Date.now()).length,ex=t.filter(x=>x[1]==='exam'&&!fin(x)).length-ec,n=t.filter(fin).length;
+    return `<a class="cv" id="c-${m[0]}" href="#m-${m[0]}" style="${col(m)+VAR}"><div class="lb"><h3 lang="fr">${m[1]}</h3></div><p>${[o?T.cS(o):'',la?T.cL(la):'',b?T.cB(b):'',ec?T.cX(ec):'',ex?T.cE(ex):''].filter(Boolean).join(', ')||T.all}</p><div class="mt" role="img" aria-label="${T.fin(n,t.length)}">${t.map((_,i)=>`<i class="${i<n?'d':''}"></i>`).join('')}</div></a>`}).join('');
   const z=M.filter(m=>!m[3].length).map(m=>`<a href="${crs(m)}" ${ext}>${m[1]}</a>`); $('nt').innerHTML=z.length?T.noTP+(z.length>1?z.slice(0,-1).join(', ')+T.and:'')+z.at(-1)+'.':'';
 }
 function mod(m){
