@@ -105,7 +105,7 @@ li small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
 .days a{display:block;overflow-wrap:break-word;line-height:1.3;padding-block:4px}.days a.m{font-weight:600;color:var(--ink)}.days a.l{font-size:14px}
 @media(max-width:940px){.days{grid-template-columns:minmax(0,1fr)}.days>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px;border-left:0;border-top:1px solid var(--line)}.days>div:first-child{border-top:0}.days article,.days small{grid-column:2}.days h3{grid-row:1/span 3;margin:2px 0 0}.days a{padding-block:7px}}
 </style>
-<section class="band w" id="week" style="padding-bottom:0"><h2>Classes this week</h2><p>Usual times, worked out from the December class recordings. Teachers can move or cancel a class, so check the course page before you connect.</p><div class="days" id="days"></div></section>
+<section class="band w" id="week" style="padding-bottom:0"><h2>Classes this week</h2><p>Usual times, worked out from the December class recordings. Teachers can move or cancel a class. When a new class page appears on the day, its link shows here.</p><div class="days" id="days"></div></section>
 <style>#late h2{margin-bottom:6px}#late p{color:var(--mute);margin-bottom:18px;max-width:62ch}</style>
 <section class="band w" id="late"><h2 id="lh"></h2><p>Already sent one? Tick it and it leaves this list. A late upload may still be possible, but the teacher decides whether it counts.</p><ul id="ll"></ul></section>
 <style>
@@ -120,7 +120,7 @@ li small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
 .nt{margin-top:24px;color:var(--mute)}
 </style>
 <section id="modules"><div class="w band"><h2>Modules</h2><div class="grid" id="grid"></div>
-<p class="nt">No TP to track in <a href="https://elearn.supmti.ac.ma/course/view.php?id=4144" target="_blank" rel="noopener">Anglais III</a>, <a href="https://elearn.supmti.ac.ma/course/view.php?id=4220" target="_blank" rel="noopener">Interconnexion des réseaux (CCNA 3/4)</a> and <a href="https://elearn.supmti.ac.ma/course/view.php?id=4519" target="_blank" rel="noopener">Développement distribué (XML)</a>.</p></div></section>
+<p class="nt" id="nt"></p></div></section>
 </div>
 
 <style>
@@ -150,8 +150,9 @@ footer a{color:#fff}footer p{max-width:60ch;font-size:15px}footer p+p{margin-top
 #msg{overflow-wrap:anywhere;position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;padding:14px 18px;border-radius:10px;background:var(--tom);color:#14183a;font-weight:600;z-index:9}#msg:empty{display:none}
 @media(max-width:600px){footer .w{grid-template-columns:minmax(0,1fr)}}
 </style>
-<footer><div class="w"><div><p>Made by a student for the group. Not an official SUPMTI site.</p><p>TPs, due dates and class times were read from the platform on 27 December 2026. New ones do not appear here by themselves.</p><p>Your ticks stay in this browser. Nobody else sees them.</p><button class="btn" id="copy" type="button">Copy my ticks to another device</button></div><div><a href="https://elearn.supmti.ac.ma/my/courses.php" target="_blank" rel="noopener">Open SUPMTI e-learning</a><a href="#no-box">TPs with no submission box</a><a href="#finished">Finished TPs</a></div></div></footer>
+<footer><div class="w"><div><p>Made by a student for the group. Not an official SUPMTI site.</p><p><span id="chk"></span> New TPs and class pages are added by themselves, usually within an hour while the updater is running. Class times are the usual ones, not an official timetable.</p><p>Your ticks stay in this browser. Nobody else sees them.</p><button class="btn" id="copy" type="button">Copy my ticks to another device</button></div><div><a href="https://elearn.supmti.ac.ma/my/courses.php" target="_blank" rel="noopener">Open SUPMTI e-learning</a><a href="#no-box">TPs with no submission box</a><a href="#finished">Finished TPs</a></div></div></footer>
 <div id="msg" role="status"></div>
+<script type="application/json" id="seed">{"checked":"2026-12-27","slots":[[1,19.5,2,4095,"19:30"],[2,19.5,2,4519,"19:30"],[3,19.5,2,4487,"19:30"],[4,19.5,2,4506,"19:30"],[5,19.5,2,4502,"19:30"],[6,16,2.5,4522,"about 16:00"],[6,19.5,2,4220,"19:30"]],"modules":[{"id":4522,"code":"ia","name":"Techniques d'intelligence artificielle","tps":[[47373,"todo","Rendu #2","TP Chapitre 3, utilisation pratique de ChatGPT","2027-01-02T00:00Z"],[46976,"todo","TP 1","","2026-12-26T00:00Z"]],"page":[47375,"2026-12-26"]},{"id":4095,"code":"tic","name":"Théorie de l'information et codage","tps":[[46574,"todo","Exercice de LZW","Séance 9","2026-12-14T21:40Z"],[45205,"todo","Exercice Fano-Shannon","Séance 7","2026-11-23T21:30Z"],[44757,"todo","Exercice Huffman 2","Séance 6, entropie et code de Huffman","2026-11-16T21:15Z"],[44295,"todo","Exercice de codage de Huffman","Séance 5","2026-11-09T21:00Z"],[43817,"todo","Exercice de l'entropie","Séance 4","2026-11-02T21:30Z"],[43440,"todo","Exercice","Séance 3, no instructions on its page","2026-10-26T20:16Z"],[42644,"todo","Devoir N1","Séance 1, numérisation","2026-10-12T21:22Z"]],"page":[47011,"2026-12-21"]},{"id":4185,"code":"big","name":"Introduction à la Big Data","tps":[[43723,"box","TP1","Séance 3",null,"resource"],[44587,"box","TD1","Séance 4",null,"resource"],[44588,"box","TP2","Séance 4",null,"resource"],[45014,"box","TP3","Séance 5",null,"resource"],[45524,"box","TD YARN","Séance 6",null,"resource"]],"page":[45945,"2026-12-04"]},{"id":4162,"code":"net","name":"Administration réseaux","tps":[[44514,"box","TP DHCP","",null,"resource"],[44963,"box","TP DNS Pi-hole","",null,"resource"],[45890,"box","TP SNMP","",null,"resource"]],"page":[45889,"2026-12-19"]},{"id":4506,"code":"cry","name":"Cryptographie","tps":[[46809,"box","TP VPN","WireGuard vs OpenVPN",null,"resource"]],"page":[47251,"2026-12-24"]},{"id":4122,"code":"mob","name":"Développement mobile","tps":[[43068,"box","TP1","Séance 20 Octobre 2026",null,"resource"],[43497,"box","Activité 4","27 Octobre 2026",null,"resource"],[43897,"box","Activité Intent","03 Nov 2026",null,"resource"],[43899,"box","Atelier 3","3 November",null,"resource"],[43906,"box","Atelier Notifications","3 November",null,"resource"],[44366,"box","Atelier Image Audio","10 Nov 2026",null,"resource"],[44381,"box","Atelier Vidéo","10 November",null,"resource"],[44812,"box","Atelier ListView","17 Nov 2026",null,"resource"],[44832,"box","Atelier Liste Image","17 Nov 2026",null,"resource"],[44840,"box","Atelier CardView","17 Nov 2026",null,"resource"],[45262,"box","Atelier Menu","24 Nov 2026",null,"resource"],[45266,"box","Atelier SQLite","24 Nov 2026",null,"resource"]],"page":[45238,"2026-11-24"]},{"id":4502,"code":"atb","name":"Analyse et traitements du Big Data","tps":[[47334,"todo","Rapport TP3","Séance 3","2027-01-01T00:00Z"],[46901,"todo","Rapport TP1","Séance 2","2026-12-24T00:00Z"]],"page":[47297,"2026-12-25"]},{"id":4487,"code":"fr","name":"Français III","tps":[[46237,"todo","Devoir 1","","2026-12-14T00:00Z"]],"page":[47137,"2026-12-23"]},{"id":4519,"code":"xml","name":"Développement distribué (XML)","tps":[],"page":[46671,"2026-12-22"]},{"id":4220,"code":"ccna","name":"Interconnexion des réseaux (CCNA 3/4)","tps":[],"page":[47421,"2026-12-26"]},{"id":4144,"code":"en","name":"Anglais III","tps":[],"page":[45308,"2026-11-25"]}]}</script>
 <script>
 {
 const H='https://elearn.supmti.ac.ma/', DAY=864e5, $=i=>document.getElementById(i);
@@ -163,6 +164,7 @@ const tx=(x,y,s,f,t)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text
 const ln=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const L1=[50,90,130],L2=[30,70,110,150];
 const ART={
+ def:svg(B,rr(98,22,124,136,K,8)+rr(110,22,112,136,W,6)+ln('M130 54h72M130 78h72M130 102h48',C,7)+ln('M168 128l12 12 26-28',R,8)),
  ia:svg(P,L1.map(a=>L2.map(b=>ln(`M70 ${a}L160 ${b}`,C,2)+(ln(`M160 ${b}L250 90`,C,2))).join('')).join('')+ln('M70 90L160 70L250 90',R,6)+L1.map(y=>ci(70,y,14,C)).join('')+L2.map(y=>ci(160,y,14,y===70?R:W)).join('')+ci(250,90,24,K)+ln('M240 91l7 7 13-15',P,5)),
  tic:svg(B,ln('M160 36L100 84M160 36L220 84M100 84L66 134M100 84L134 134M220 84L186 134M220 84L254 134',K,4)+ci(160,36,18,C)+ci(100,84,14,C)+ci(220,84,14,C)+[[66,'A',R],[134,'R',W],[186,'B',W],[254,'E',W]].map(([x,t,f])=>rr(x-19,118,38,38,f,8)+tx(x,146,25,K,t)).join('')+[[121,56,0],[200,56,1],[74,106,0],[126,106,1]].map(([x,y,t])=>tx(x,y,18,C,t)).join('')),
  big:svg(C,[40,130,220].map((x,i)=>rr(x,26,62,134,K,8)+[0,1,2,3].map(j=>rr(x+9,36+j*30,44,22,(i+j)%3===0?R:(i+j)%3===1?P:B,4)).join('')).join('')+ln('M102 92h28M192 92h28',W,5)),
@@ -172,55 +174,32 @@ const ART={
  atb:svg(P,[0,1,2,3,4].map(c=>[0,1,2,3].map(r=>rr(50+c*46,28+r*33,40,27,c===2?R:r===0?C:W,4)).join('')).join('')+rr(137,22,48,138,'none',7).replace('/>',` stroke="${K}" stroke-width="4"/>`)),
  fr:svg(B,`<path d="M160 52C130 32 80 32 48 44v104c32-12 82-12 112 8z" fill="${W}"/><path d="M160 52c30-20 80-20 112-8v104c-32-12-82-12-112 8z" fill="${P}"/>`+ln('M160 52v104',K,4)+tx(104,118,62,C,'é')+tx(216,118,62,K,'ç'))
 };
-// type: todo = has a submission box | box = file only
-const M=[
- ['ia',"Techniques d'intelligence artificielle",4522,[
-  [47373,'todo','Rendu #2','TP Chapitre 3, utilisation pratique de ChatGPT','2027-01-02T00:00Z'],
-  [46976,'todo','TP 1','','2026-12-26T00:00Z']]],
- ['tic',"Théorie de l'information et codage",4095,[
-  [46574,'todo','Exercice de LZW','Séance 9','2026-12-14T21:40Z'],
-  [44757,'todo','Exercice Huffman 2','Séance 6, entropie et code de Huffman','2026-11-16T21:15Z'],
-  [44295,'todo','Exercice de codage de Huffman','Séance 5','2026-11-09T21:00Z'],
-  [43817,'todo',"Exercice de l'entropie",'Séance 4','2026-11-02T21:30Z'],
-  [43440,'todo','Exercice','Séance 3, no instructions on its page','2026-10-26T20:16Z'],
-  [42644,'todo','Devoir N1','Séance 1, numérisation','2026-10-12T21:22Z'],
-  [45205,'todo','Exercice Fano-Shannon','Séance 7','2026-11-23T21:30Z']]],
- ['big','Introduction à la Big Data',4185,[
-  [43723,'box','TP1','Séance 3'],[44588,'box','TP2','Séance 4'],[45014,'box','TP3','Séance 5'],
-  [44587,'box','TD1','Séance 4'],[45524,'box','TD YARN','Séance 6']]],
- ['net','Administration réseaux',4162,[
-  [44514,'box','TP DHCP',''],[44963,'box','TP DNS Pi-hole',''],[45890,'box','TP SNMP','']]],
- ['cry','Cryptographie',4506,[[46809,'box','TP VPN','WireGuard vs OpenVPN']]],
- ['mob','Développement mobile',4122,[
-  [43068,'box','TP1','20 October'],[43497,'box','Activité 4','27 October'],
-  [43897,'box','Activité Intent','3 November'],[43899,'box','Atelier 3','3 November'],
-  [43906,'box','Atelier Notifications','3 November'],[44366,'box','Atelier Image Audio','10 November'],
-  [44381,'box','Atelier Vidéo','10 November'],[44812,'box','Atelier ListView','17 November'],
-  [44832,'box','Atelier Liste Image','17 November'],[44840,'box','Atelier CardView','17 November'],
-  [45262,'box','Atelier Menu','24 November'],[45266,'box','Atelier SQLite','24 November']]],
- ['atb','Analyse et traitements du Big Data',4502,[
-  [46901,'todo','Rapport TP1','Séance 2','2026-12-24T00:00Z'],[47334,'todo','Rapport TP3','Séance 3','2027-01-01T00:00Z']]],
- ['fr','Français III',4487,[[46237,'todo','Devoir 1','','2026-12-14T00:00Z']]]
-];
+// type: todo = has a submission box | box = file only. All of it comes from data.json; the copy in #seed is used if that fails.
+let M=[], WK=[], all=[];
 const T=[['to-submit','To submit','todo'],['no-box','No submission box','box'],['finished','Finished','fin'],['all','All TPs','']];
-// weekday, start (UTC, same as Morocco in December), hours, module, course id, last class page, its date, shown time
-const WK=[[1,19.5,2,"Théorie de l'information et codage",4095,47011,'21 Dec','19:30','tic'],[2,19.5,2,'Développement distribué (XML)',4519,46671,'22 Dec','19:30'],
- [3,19.5,2,'Français III',4487,47137,'23 Dec','19:30','fr'],[4,19.5,2,'Cryptographie',4506,47251,'24 Dec','19:30','cry'],
- [5,19.5,2,'Analyse et traitements du Big Data',4502,47297,'25 Dec','19:30','atb'],[6,16,2.5,"Techniques d'intelligence artificielle",4522,47375,'26 Dec','about 16:00','ia'],
- [6,19.5,2,'Interconnexion des réseaux (CCNA 3/4)',4220,47421,'26 Dec','19:30']];
 const EXAM={mob:'Exam was 3 December',big:'Exam was 4 December'}, DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const all=M.flatMap(m=>m[3]), done={}; const KEY='tp-tracker-done';
+const done={}; const KEY='tp-tracker-done';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), day=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d:'2026-01-01';
+function use(d){ // names come from the platform, so escape them
+  M=d.modules.map(m=>[esc(m.code),esc(m.name),+m.id,m.tps.map(t=>[+t[0],t[1]==='todo'?'todo':'box',esc(t[2]),esc(t[3]),t[4]&&!isNaN(new Date(t[4]))?t[4]:null,/^(folder|url|page)$/.test(t[5])?t[5]:'resource']),m.page?[+m.page[0],day(m.page[1])]:null]);
+  all=M.flatMap(m=>m[3]);
+  const mk=(m,w,s,l,t)=>[w,s,l,m[1],m[2],m[4]?.[0],m[4]?.[1],t,m[0]];
+  WK=d.slots.map(([w,s,l,c,t])=>{const m=M.find(x=>x[2]===c);return m&&mk(m,+w,+s,+l,esc(t))}).filter(Boolean);
+  WK.extra=wd=>{const t=new Date().toISOString().slice(0,10);return M.filter(m=>m[4]?.[1]===t&&!WK.some(c=>c[0]===wd&&c[4]===m[2])).map(m=>mk(m,wd,19.5,2,''))};
+  $('chk').textContent='Last checked on '+fmt(day(d.checked),{day:'numeric',month:'long',year:'numeric'})+'.';
+}
 const load=()=>{for(const k in done)delete done[k];try{Object.assign(done,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}};
 load();
 const fmt=(d,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...o}).format(new Date(d));
 const when=d=>fmt(d,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-const days=n=>n+(n===1?' day':' days'), fin=x=>!!done[x[0]], open=x=>x[1]==='todo'&&!done[x[0]], late=x=>open(x)&&new Date(x[4])<=Date.now();
-const url=x=>`${H}mod/${x[1]==='box'?'resource':'assign'}/view.php?id=${x[0]}`, ext='target="_blank" rel="noopener"';
+const days=n=>n+(n===1?' day':' days'), fin=x=>!!done[x[0]], open=x=>x[1]==='todo'&&!done[x[0]], late=x=>open(x)&&!!x[4]&&new Date(x[4])<=Date.now();
+const url=x=>`${H}mod/${x[1]==='box'?x[5]:'assign'}/view.php?id=${x[0]}`, ext='target="_blank" rel="noopener"';
 const modOf=x=>M.find(m=>m[3].includes(x));
 
 function state(x){
   if(done[x[0]])return ['','Done','ticked by you'];
   if(x[1]==='box')return ['','To do','no submission box'];
+  if(!x[4])return ['','To submit','no due date'];
   const d=new Date(x[4])-Date.now();
   return d>0?['soon',d<DAY?'Less than a day left':days(Math.floor(d/DAY))+' left','due '+when(x[4])]:['late',days(Math.floor(-d/DAY))+' late','was due '+when(x[4])];
 }
@@ -229,7 +208,7 @@ const row=(x,v,mod)=>{const [c,a,b]=state(x),sub=[mod?modOf(x)[1]:'',x[3]].filte
 const pct=l=>Math.round(l.filter(fin).length/l.length*100);
 
 function clock(){
-  const n=all.filter(x=>open(x)&&!late(x)).sort((a,b)=>new Date(a[4])-new Date(b[4]))[0];
+  const n=all.filter(x=>open(x)&&x[4]&&!late(x)).sort((a,b)=>new Date(a[4])-new Date(b[4]))[0];
   if(!n){$('nx').textContent='No upcoming deadline';$('nxp').textContent=all.some(late)?'Only late work is left to submit.':'Everything with a submission box is done.';$('cd').innerHTML='';$('nxb').innerHTML='<a class="btn" href="#all">See all TPs</a>';$('cm').textContent=fmt(Date.now(),{month:'short'});$('cday').textContent=fmt(Date.now(),{day:'numeric'});return}
   const d=new Date(n[4]), ms=d-Date.now(), mid=d.getUTCHours()+d.getUTCMinutes()===0;
   $('nx').textContent=n[2]+' is due next';
@@ -240,29 +219,46 @@ function clock(){
   $('cm').textContent=fmt(d,{month:'short'});$('cday').textContent=fmt(d,{day:'numeric'});
 }
 const crs=c=>`${H}course/view.php?id=${c[4]}`, cls=c=>`${H}mod/bigbluebuttonbn/view.php?id=${c[5]}`;
+const now=()=>{const n=new Date();return [n.getUTCDay(),n.getUTCHours()+n.getUTCMinutes()/60]}, ending=c=>c[1]+c[2];
+// a page first seen after last week's slot belongs to the coming class
+const isNew=(c,k)=>!!c[5]&&c[6]>new Date(Date.now()+(k-7)*DAY).toISOString().slice(0,10);
+const lab=(c,k)=>!isNew(c,k)?`Last class, ${fmt(c[6],{day:'numeric',month:'short'})}`:k?'New class page':now()[1]<ending(c)?"Join today's class":"Today's class page";
+const link=(c,k,cl,id)=>c[5]?`<a class="${cl}" ${id?`id="${id}"`:''} href="${cls(c)}" ${ext}>${lab(c,k)}</a>`:'';
 function today(){
-  const n=new Date(), wd=n.getUTCDay(), hr=n.getUTCHours()+n.getUTCMinutes()/60, t=WK.filter(c=>c[0]===wd), live=t.find(c=>hr>=c[1]-.25&&hr<c[1]+c[2]);
-  const nx=[...Array(8).keys()].flatMap(k=>WK.filter(c=>c[0]===(wd+k)%7&&(k||c[1]>hr)).map(c=>[k,c])).filter(([k,c])=>k<7||c[1]<=hr)[0];
-  const c=live||nx[1], k=live?0:nx[0], rest=t.filter(x=>x!==c&&x[1]>hr);
-  const head=live?`Usual class time now: ${c[3]}`:k===0?`Usual class today, ${c[7]}: ${c[3]}`:(t.length?'No more classes today':'No class today')+`, ${DN[wd]}`;
-  const text=k?`Next: ${c[3]}, ${k===1?'tomorrow':DN[c[0]]}, ${c[7]}.`:rest.length?`Then ${rest.map(x=>x[3]+' at '+x[7]).join(', ')}.`:'The live link is on the course page once the teacher adds it.';
-  $('day').innerHTML=`<p><b>${head}</b>${text}</p><a class="btn" id="dgo" href="${crs(c)}" ${ext}>Open the course</a><a class="btn g" id="dls" href="${cls(c)}" ${ext}>Last class, ${c[6]}</a>`;
-  $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${d===wd?'on':''}"><h3>${d===wd?'Today':DN[d].slice(0,3)}</h3>${WK.filter(c=>c[0]===d).map(c=>`<article><b>${c[7]}</b><a class="m" href="${crs(c)}" ${ext}>${c[3]}</a><a class="l" href="${cls(c)}" ${ext}>Last class, ${c[6]}</a></article>`).join('')||'<small>No class</small>'}</div>`).join('');
+  const [wd,hr]=now(), x=WK.extra(wd), t=WK.filter(c=>c[0]===wd), live=t.find(c=>hr>=c[1]-.25&&hr<ending(c));
+  const nx=[...Array(8).keys()].flatMap(k=>WK.filter(c=>c[0]===(wd+k)%7&&(k||c[1]>hr)).map(c=>[k,c]))[0];
+  const c=live||(nx&&nx[0]===0?nx[1]:x[0]||nx?.[1]), k=live||c===x[0]?0:nx?nx[0]:0;
+  if(!c){$('day').innerHTML='<p><b>No class times yet</b>They appear here once a class page is added.</p>'}
+  else{
+    const rest=t.concat(x).filter(y=>y!==c&&(y[1]>hr||x.includes(y)));
+    const head=live?`Usual class time now: ${c[3]}`:c===x[0]?`New class page today: ${c[3]}`:k===0?`Usual class today, ${c[7]}: ${c[3]}`:(t.length?'No more classes today':'No class today')+`, ${DN[wd]}`;
+    const text=k?`Next: ${c[3]}, ${k===1?'tomorrow':DN[c[0]]}, ${c[7]}.`:rest.length?`Also ${rest.map(y=>y[3]+(y[7]?' at '+y[7]:'')).join(', ')}.`:isNew(c,0)?'The class page is ready.':'The class page is not there yet. It usually appears around the start time.';
+    const j=k===0&&isNew(c,0), a=g=>`<a class="btn${g}" id="dgo" href="${crs(c)}" ${ext}>Open the course</a>`;
+    $('day').innerHTML=`<p><b>${head}</b>${text}</p>`+(j?link(c,k,'btn','dls')+a(' g'):a('')+link(c,k,'btn g','dls'));
+  }
+  $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>{const k=(d-wd+7)%7;return `<div class="${k?'':'on'}"><h3>${k?DN[d].slice(0,3):'Today'}</h3>${WK.filter(c=>c[0]===d).concat(k?[]:x).map(c=>`<article>${c[7]?`<b>${c[7]}</b>`:'<b>Today</b>'}<a class="m" href="${crs(c)}" ${ext}>${c[3]}</a>${link(c,k,'l')}</article>`).join('')||'<small>No class</small>'}</div>`}).join('');
 }
 function home(){
   today(); clock(); const f=all.filter(fin).length, l=all.filter(late);
   $('pt').textContent=`${f} of ${all.length} TPs finished`;$('pb').style.width=pct(all)+'%';
   $('late').hidden=!l.length;$('lh').textContent=l.length+' past the due date';$('ll').innerHTML=l.map(x=>row(x,'h',1)).join('');
-  $('grid').innerHTML=M.map(m=>{const t=m[3],o=t.filter(x=>open(x)&&!late(x)).length,la=t.filter(late).length,b=t.filter(x=>x[1]==='box'&&!fin(x)).length;
-    return `<a class="card" id="c-${m[0]}" href="#m-${m[0]}">${ART[m[0]]}<div><h3>${m[1]}</h3><p>${[o?o+' to submit':'',la?`<b>${la} late</b>`:'',b?b+' to do':''].filter(Boolean).join(', ')||'All finished'}${EXAM[m[0]]?'<br>'+EXAM[m[0]]:''}</p><div class="bar" role="img" aria-label="${pct(t)}% finished"><i style="width:${pct(t)}%"></i></div></div></a>`}).join('');
+  const none=M.filter(m=>!m[3].length).map(m=>`<a href="${H}course/view.php?id=${m[2]}" ${ext}>${m[1]}</a>`);
+  $('nt').innerHTML=none.length?'No TP to track in '+none.join(', ').replace(/, (?=<a[^,]*$)/,' and ')+'.':'';
+  $('grid').innerHTML=M.filter(m=>m[3].length).map(m=>{const t=m[3],o=t.filter(x=>open(x)&&!late(x)).length,la=t.filter(late).length,b=t.filter(x=>x[1]==='box'&&!fin(x)).length;
+    return `<a class="card" id="c-${m[0]}" href="#m-${m[0]}">${ART[m[0]]||ART.def}<div><h3>${m[1]}</h3><p>${[o?o+' to submit':'',la?`<b>${la} late</b>`:'',b?b+' to do':''].filter(Boolean).join(', ')||'All finished'}${EXAM[m[0]]?'<br>'+EXAM[m[0]]:''}</p><div class="bar" role="img" aria-label="${pct(t)}% finished"><i style="width:${pct(t)}%"></i></div></div></a>`}).join('');
 }
 function mod(m){
-  const i=M.indexOf(m), p=M[(i+M.length-1)%M.length], n=M[(i+1)%M.length], f=m[3].filter(fin).length;
-  $('v-mod').innerHTML=`<div class="mh"><div class="w"><div><h1>${m[1]}</h1><p>${f} of ${m[3].length} finished${EXAM[m[0]]?'. '+EXAM[m[0]]:''}${WK.filter(c=>c[8]===m[0]).map(c=>`. Class on ${DN[c[0]]}, ${c[7]}`).join('')}</p><a class="btn" href="${H}course/view.php?id=${m[2]}" ${ext}>Open the course</a>${WK.filter(c=>c[8]===m[0]).map(c=>` <a class="btn g" href="${cls(c)}" ${ext}>Last class, ${c[6]}</a>`).join('')}</div>${ART[m[0]]}</div></div><div class="w band">`+
+  const L=M.filter(x=>x[3].length||x===m), i=L.indexOf(m), p=L[(i+L.length-1)%L.length], n=L[(i+1)%L.length], f=m[3].filter(fin).length;
+  $('v-mod').innerHTML=`<div class="mh"><div class="w"><div><h1>${m[1]}</h1><p>${f} of ${m[3].length} finished${EXAM[m[0]]?'. '+EXAM[m[0]]:''}${WK.filter(c=>c[8]===m[0]).map(c=>`. Class on ${DN[c[0]]}, ${c[7]}`).join('')}</p><a class="btn" href="${H}course/view.php?id=${m[2]}" ${ext}>Open the course</a>${m[4]?` <a class="btn g" href="${H}mod/bigbluebuttonbn/view.php?id=${m[4][0]}" ${ext}>${m[4][1]===new Date().toISOString().slice(0,10)?"Today's class page":'Last class, '+fmt(m[4][1],{day:'numeric',month:'short'})}</a>`:''}</div>${ART[m[0]]||ART.def}</div></div><div class="w band">`+
    [['todo','With a submission box'],['box','No submission box']].map(([s,t])=>{const r=m[3].filter(x=>x[1]===s);return r.length?`<div class="grp"><h2>${t}</h2><ul>${r.map(x=>row(x,'m')).join('')}</ul></div>`:''}).join('')+
    `<div class="pn"><a href="#m-${p[0]}">← ${p[1]}</a><a href="#m-${n[0]}">${n[1]} →</a></div></div>`;
 }
 const inF=(x,t)=>!t||(t==='fin'?fin(x):x[1]===t&&!fin(x));
+let last='';
+async function fresh(){ // pick up data.json without losing focus or scroll
+  try{const r=await fetch('data.json?t='+Math.floor(Date.now()/6e4)); if(!r.ok)return; const t=await r.text(); if(t===last)return; const d=JSON.parse(t); if(!d.modules?.length)return; use(d); last=t; draw()}catch{}
+}
+setInterval(()=>{if(!document.hidden)fresh()},3e5); document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function list(f){
   const q=norm($('q').value.trim());
@@ -299,7 +295,8 @@ document.addEventListener('change',e=>{
 });
 $('q').addEventListener('input',draw);
 addEventListener('hashchange',()=>{draw();location.hash==='#modules'?$('modules').scrollIntoView():scrollTo(0,0)});
-draw(); if(location.hash==='#modules')$('modules').scrollIntoView();
+load(); use(JSON.parse($('seed').textContent)); draw(); fresh();
+if(location.hash==='#modules')$('modules').scrollIntoView();
 setInterval(()=>{if(!document.hidden&&!$('v-home').hidden&&!$('v-home').contains(document.activeElement)){today();clock()}},3e4);
 addEventListener('storage',e=>{if(e.key===KEY){load();draw()}});
 }
