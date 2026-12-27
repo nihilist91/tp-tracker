@@ -119,15 +119,15 @@ background-size:100% 100%,100% 32px,32px 100%,100% 8px;background-position:0 0,0
 </style>
 <section class="w sec" id="late"><h2 id="lh"></h2><p class="lead" data-t="lateP"></p><ul class="rows" id="ll"></ul><button class="btn" id="more" type="button"></button></section>
 <style>
-.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 26px;margin-top:26px}
-.cv{position:relative;display:flex;flex-direction:column;aspect-ratio:17/19;padding:12% 9% 9% 20%;background:var(--cc);color:var(--oc);border-radius:4px 12px 12px 4px;text-decoration:none;box-shadow:inset 26px 0 var(--dk),5px 0 0 -2px var(--page),5px 5px 0 -1px var(--dk);transform-origin:0 50%;transition:transform .25s}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 22px;margin-top:26px}
+.cv{position:relative;display:flex;flex-direction:column;aspect-ratio:17/19;padding:12% 7% 9% 17.5%;background:var(--cc);color:var(--oc);border-radius:4px 12px 12px 4px;text-decoration:none;box-shadow:inset 26px 0 var(--dk),5px 0 0 -2px var(--page),5px 5px 0 -1px var(--dk);transform-origin:0 50%;transition:transform .25s}
 .cv:hover{transform:perspective(900px) rotateY(-13deg)}
-.lb{background:#fff;color:#2a1f66;border-radius:3px;padding:12px 12px 14px;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #2a1f66}
-.lb h3{font:400 clamp(13px,1.28vw,16px)/1.85 var(--hand);overflow-wrap:break-word}
+.lb{background:#fff;color:#2a1f66;border-radius:3px;padding:10px 9px 12px 10px;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #2a1f66}
+.lb h3{font:400 14.5px/1.85 var(--hand);overflow-wrap:break-word}
 .cv p{margin-top:auto;font-weight:650;font-size:16px;line-height:1.3}.cv p span{display:block;font-weight:450;font-size:14px;margin-top:4px}
 .mt{display:flex;gap:3px;margin-top:10px}.mt i{flex:1;height:9px;border:2px solid currentColor;border-radius:2px}.mt i.d{background:currentColor}
 .nt{margin-top:28px;color:var(--mute)}
-@media(max-width:940px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1120px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}.cv{aspect-ratio:auto;min-height:216px;padding:16px 10px 14px 28px;box-shadow:inset 16px 0 var(--dk),4px 4px 0 -1px var(--dk)}.lb{padding:8px 8px 10px;margin-bottom:14px}.lb h3{font-size:12.5px}.cv p{font-size:15px}}
 @media(max-width:355px){.shelf{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -182,7 +182,7 @@ fr:{loc:'fr-FR',nav:["Aujourd'hui",'À rendre','Modules','Tous les TP'],title:'T
  mid:d=>`${d} avant minuit`,atH:(d,t)=>`${d} à ${t.replace(':','h')}`,lateN:n=>`${n} TP en retard`,moreN:n=>n===1?"Afficher l'autre":`Afficher les ${n} autres`,less:'Afficher moins',
  dLate:n=>n?`${n} jour${n>1?'s':''} de retard`:"En retard d'aujourd'hui",dLeft:n=>n?`Encore ${n} jour${n>1?'s':''}`:"Dernier jour",due:d=>`à rendre ${d}`,was:d=>`date limite : ${d}`,done:'Fini',by:'coché par vous',todo:'À faire',nobox:'pas de dépôt',tosub:'À rendre',nodue:'pas de date limite',
  pt:(f,n)=>`${f} TP fini${f>1?'s':''} sur ${n}. Ouvrez un cahier pour voir ses TP.`,cS:n=>`${n} à rendre`,cL:n=>`${n} en retard`,cB:n=>`${n} à faire`,all:'Tout est fini',fin:(f,n)=>`${f} sur ${n} fini${f>1?'s':''}`,exam:d=>`Examen passé le ${d}`,when:(d,t)=>`Cours le ${d} ${t}`,
- noTP:'Pas de TP à suivre en ',and:' et ',gBox:'Avec dépôt sur SUPMTI',gNo:'Sans dépôt',tabs:['À rendre','Sans dépôt','Finis','Tous les TP'],search:'Chercher un TP ou un module',no0:'Aucun TP ne correspond ici. Essayez « Tous les TP » ou un autre mot.',no1:'Rien ici pour le moment.',
+ noTP:'Pas de TP à suivre en ',and:' et ',gBox:'Avec dépôt sur SUPMTI',gNo:'Sans dépôt',gEx:'Examen',nt:'Pas coché',cE:n=>`${n} examen à cocher`,tabs:['À rendre','Sans dépôt','Finis','Tous les TP'],search:'Chercher un TP ou un module',no0:'Aucun TP ne correspond ici. Essayez « Tous les TP » ou un autre mot.',no1:'Rien ici pour le moment.',
  ticked:'Marqué comme fini.',unticked:'Remis dans les TP à faire.',undo:'Annuler',blocked:'Ce navigateur bloque les données enregistrées.',imp:n=>`${n} coche${n>1?'s':''} ajoutée${n>1?'s':''} à ce navigateur.`,noTick:"Rien n'est coché pour l'instant.",copied:"Lien copié. Ouvrez-le sur l'autre appareil et gardez-le pour vous.",box:n=>`Fini : ${n}`},
 en:{loc:'en-GB',nav:['Today','To submit','Modules','All TPs'],title:'SUPMTI TP tracker',
  week:'This week',weekP:'Usual times, worked out from the December recordings. A teacher can move or cancel a class. When the class page is created, its link shows here.',
@@ -197,7 +197,7 @@ en:{loc:'en-GB',nav:['Today','To submit','Modules','All TPs'],title:'SUPMTI TP t
  mid:d=>`${d} before midnight`,atH:(d,t)=>`${d} at ${t}`,lateN:n=>`${n} late TP${n>1?'s':''}`,moreN:n=>`Show ${n} more`,less:'Show fewer',
  dLate:n=>n?`${n} day${n>1?'s':''} late`:'Late since today',dLeft:n=>n?`${n} day${n>1?'s':''} left`:'Last day',due:d=>`due ${d}`,was:d=>`was due ${d}`,done:'Finished',by:'ticked by you',todo:'To do',nobox:'no submission box',tosub:'To submit',nodue:'no due date',
  pt:(f,n)=>`${f} of ${n} TPs finished. Open a notebook to see its TPs.`,cS:n=>`${n} to submit`,cL:n=>`${n} late`,cB:n=>`${n} to do`,all:'All finished',fin:(f,n)=>`${f} of ${n} finished`,exam:d=>`Exam was on ${d}`,when:(d,t)=>`Class on ${d} ${t}`,
- noTP:'No TP to track in ',and:' and ',gBox:'With a submission box',gNo:'No submission box',tabs:['To submit','No submission box','Finished','All TPs'],search:'Search a TP or module',no0:'No TP matches here. Try "All TPs" or another word.',no1:'Nothing here yet.',
+ noTP:'No TP to track in ',and:' and ',gBox:'With a submission box',gNo:'No submission box',gEx:'Exam',nt:'Not ticked',cE:n=>`${n} exam to tick`,tabs:['To submit','No submission box','Finished','All TPs'],search:'Search a TP or module',no0:'No TP matches here. Try "All TPs" or another word.',no1:'Nothing here yet.',
  ticked:'Marked as finished.',unticked:'Moved back to do.',undo:'Undo',blocked:'This browser is blocking saved data.',imp:n=>`${n} tick${n>1?'s':''} added to this browser.`,noTick:'Nothing is ticked yet.',copied:'Link copied. Open it on your other device and keep it for yourself.',box:n=>`Finished: ${n}`}};
 let L; try{L=localStorage.getItem(LK)}catch{} if(!S[L])L=/^en/i.test(navigator.language||'')?'en':'fr';
 let T=S[L];
@@ -213,19 +213,22 @@ const load=()=>{done={};try{Object.assign(done,JSON.parse(localStorage.getItem(K
 const ymd=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d:'2026-01-01';
 function use(d){ // names come from the platform, so escape them
   M=d.modules.map(m=>[esc(m.code),esc(m.name),+m.id,m.tps.map(t=>[+t[0],t[1]==='todo'?'todo':'box',esc(t[2]),esc(t[3]),t[4]&&!isNaN(new Date(t[4]))?t[4]:null,/^(folder|url|page)$/.test(t[5])?t[5]:'resource']),m.page?[+m.page[0],ymd(m.page[1])]:null]);
+  for(const m of M)for(const x of ADD[m[2]]||[])if(!m[3].some(t=>t[0]===x[0]))m[3].push(x);
   all=M.flatMap(m=>m[3]); CK=ymd(d.checked);
   WK=d.slots.map(([w,s,l,c,t])=>{const m=M.find(x=>x[2]===c);return m&&{w:+w,s:+s,e:+s+ +l,m,t:esc(t)}}).filter(Boolean);
 }
+// exams handed in on SUPMTI that the updater leaves out; listed in their module, never shown as late
+const ADD={4144:[[45763,'exam','Examen Anglais III','Session normale S1','2026-12-02T20:25Z','assign']]};
 const extra=w=>M.filter(m=>m[4]?.[1]===iso(0)&&!WK.some(c=>c.w===w&&c.m===m)).map(m=>({w,s:19.5,e:21.5,m,t:'',x:1}));
 const EXAM={mob:'2026-12-03',big:'2026-12-04'};
 const fin=x=>!!done[x[0]], open=x=>x[1]==='todo'&&!fin(x), late=x=>open(x)&&!!x[4]&&new Date(x[4])<=Date.now(), modOf=x=>M.find(m=>m[3].includes(x));
-const url=x=>`${H}mod/${x[1]==='box'?x[5]:'assign'}/view.php?id=${x[0]}`, crs=m=>`${H}course/view.php?id=${m[2]}`, page=m=>`${H}mod/bigbluebuttonbn/view.php?id=${m[4][0]}`;
+const url=x=>`${H}mod/${x[1]==='todo'?'assign':x[5]}/view.php?id=${x[0]}`, crs=m=>`${H}course/view.php?id=${m[2]}`, page=m=>`${H}mod/bigbluebuttonbn/view.php?id=${m[4][0]}`;
 const FL=[['to-submit','todo'],['no-box','box'],['finished','fin'],['all','']], inF=(x,t)=>!t||(t==='fin'?fin(x):x[1]===t&&!fin(x));
 
 /* ---------- pieces ---------- */
 let just=0, wide=false;
 function state(x){
-  if(fin(x))return ['',T.done,T.by]; if(x[1]==='box')return ['',T.todo,T.nobox]; if(!x[4])return ['',T.tosub,T.nodue];
+  if(fin(x))return ['',T.done,T.by]; if(x[1]==='exam')return ['',T.nt,T.exam(fmt(x[4],{day:'numeric',month:'long'}))]; if(x[1]==='box')return ['',T.todo,T.nobox]; if(!x[4])return ['',T.tosub,T.nodue];
   const d=new Date(x[4])-Date.now(); return d>0?['',T.dLeft(Math.floor(d/DAY)),T.due(D(x[4],SH))]:['late',T.dLate(Math.floor(-d/DAY)),T.was(D(x[4],SH))];
 }
 const VAR=';--cc:light-dark(var(--c),color-mix(in oklab,var(--c) 88%,#120f26));--oc:var(--on);--dk:oklch(from var(--cc) calc(l - .13) c h)';
@@ -259,15 +262,15 @@ function home(){
   $('late').hidden=!l.length; $('lh').textContent=T.lateN(l.length); $('ll').innerHTML=(wide?l:l.slice(0,4)).map(x=>row(x,'h',1)).join('');
   $('more').hidden=l.length<5; $('more').textContent=wide?T.less:T.moreN(l.length-4); $('more').setAttribute('aria-expanded',wide);
   $('pt').textContent=T.pt(f,all.length);
-  $('grid').innerHTML=M.filter(m=>m[3].length).map(m=>{const t=m[3],o=t.filter(x=>open(x)&&!late(x)).length,la=t.filter(late).length,b=t.filter(x=>x[1]==='box'&&!fin(x)).length,n=t.filter(fin).length;
-    return `<a class="cv" id="c-${m[0]}" href="#m-${m[0]}" style="${col(m)+VAR}"><div class="lb"><h3 lang="fr">${m[1]}</h3></div><p>${[o?T.cS(o):'',la?T.cL(la):'',b?T.cB(b):''].filter(Boolean).join(', ')||T.all}${EXAM[m[0]]?`<span>${T.exam(fmt(EXAM[m[0]],{day:'numeric',month:'long'}))}</span>`:''}</p><div class="mt" role="img" aria-label="${T.fin(n,t.length)}">${t.map((_,i)=>`<i class="${i<n?'d':''}"></i>`).join('')}</div></a>`}).join('');
+  $('grid').innerHTML=M.filter(m=>m[3].length).map(m=>{const t=m[3],o=t.filter(x=>open(x)&&!late(x)).length,la=t.filter(late).length,b=t.filter(x=>x[1]==='box'&&!fin(x)).length,ex=t.filter(x=>x[1]==='exam'&&!fin(x)).length,n=t.filter(fin).length;
+    return `<a class="cv" id="c-${m[0]}" href="#m-${m[0]}" style="${col(m)+VAR}"><div class="lb"><h3 lang="fr">${m[1]}</h3></div><p>${[o?T.cS(o):'',la?T.cL(la):'',b?T.cB(b):'',ex?T.cE(ex):''].filter(Boolean).join(', ')||T.all}${EXAM[m[0]]?`<span>${T.exam(fmt(EXAM[m[0]],{day:'numeric',month:'long'}))}</span>`:''}</p><div class="mt" role="img" aria-label="${T.fin(n,t.length)}">${t.map((_,i)=>`<i class="${i<n?'d':''}"></i>`).join('')}</div></a>`}).join('');
   const z=M.filter(m=>!m[3].length).map(m=>`<a href="${crs(m)}" ${ext}>${m[1]}</a>`); $('nt').innerHTML=z.length?T.noTP+(z.length>1?z.slice(0,-1).join(', ')+T.and:'')+z.at(-1)+'.':'';
 }
 function mod(m){
   const A=M.filter(x=>x[3].length||x===m), i=A.indexOf(m), p=A[(i+A.length-1)%A.length], n=A[(i+1)%A.length], f=m[3].filter(fin).length;
   const info=[m[3].length?T.fin(f,m[3].length):'',...WK.filter(c=>c.m===m).map(c=>T.when(wdn(c.w),T.at(c.t))),EXAM[m[0]]?T.exam(fmt(EXAM[m[0]],{day:'numeric',month:'long'})):''].filter(Boolean).join('. ');
   $('v-mod').innerHTML=`<div class="desk mh"><div class="w"><div class="lb"><h1 lang="fr">${m[1]}</h1></div><p>${info}.</p><div class="btns"><a class="btn go" style="background:#2a1f66;color:#fff;border-color:#fff" href="${crs(m)}" ${ext}>${T.course}</a>${m[4]?`<a class="btn" style="color:var(--ink)" href="${page(m)}" ${ext}>${m[4][1]===iso(0)?T.tpage:T.last(fmt(m[4][1],{day:'numeric',month:'short'}))}</a>`:''}</div></div></div><div class="w">`+
-   [['todo',T.gBox],['box',T.gNo]].map(([s,t])=>{const r=m[3].filter(x=>x[1]===s);return r.length?`<section class="grp"><h2>${t}</h2><ul class="rows">${r.map(x=>row(x,'m')).join('')}</ul></section>`:''}).join('')+
+   [['todo',T.gBox],['box',T.gNo],['exam',T.gEx]].map(([s,t])=>{const r=m[3].filter(x=>x[1]===s);return r.length?`<section class="grp"><h2>${t}</h2><ul class="rows">${r.map(x=>row(x,'m')).join('')}</ul></section>`:''}).join('')+
    (A.length>1?`<div class="pn"><a href="#m-${p[0]}">${nb(p)}${p[1]}</a><a href="#m-${n[0]}">${nb(n)}${n[1]}</a></div>`:'')+'</div>';
 }
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
