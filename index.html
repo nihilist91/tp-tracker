@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SUPMTI TP tracker</title>
-<meta name="description" content="TP 2026/27 by module: deadlines, links and progress.">
+<meta name="description" content="SUPMTI 2A GI 2026/27: today's class, TPs by module, deadlines and links.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='8' fill='%232142c7'/%3E%3Cpath d='M9 17.5l6 6L26 11' fill='none' stroke='%23ffd0d6' stroke-width='4.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
@@ -51,6 +51,13 @@ h2{font-size:clamp(26px,3.4vw,34px)}p{margin:0}a{color:var(--link);text-underlin
 .btn:hover{background:var(--pink)}.btn.g{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.btn.g:hover{background:#ffffff26}
 @media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.hero .t{padding-bottom:8px}}
 </style>
+<style>
+.day{background:#14183a;color:#fff}
+.day .w{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px}
+.day p{flex:1 1 300px;font-size:17px}.day b{font:700 21px Gabarito,sans-serif;display:block}
+.day .btn{min-height:44px}
+</style>
+<section class="day" aria-label="Today's class"><div class="w" id="day"></div></section>
 <section class="hero"><div class="w">
   <div class="t"><h1 id="nx">Next deadline</h1><p id="nxp"></p><div class="cd" id="cd" role="timer"></div><div class="btns" id="nxb"></div></div>
   <svg viewBox="0 0 600 440" role="img" aria-label="A study desk with a laptop, a lamp, books and a calendar showing the next due date">
@@ -88,21 +95,32 @@ li small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
 @media(max-width:600px){li{grid-template-columns:48px minmax(0,1fr)}.st{grid-column:2;text-align:left}.st b{display:inline;margin-right:8px}}
 </style>
 <section class="prog"><div class="w"><b id="pt"></b><div class="bar"><i id="pb"></i></div></div></section>
+<style>
+#week p{color:var(--mute);max-width:66ch;margin-top:8px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:22px;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.days>div{padding:12px 12px 16px;border-left:1px solid var(--line)}.days>div:first-child{border-left:0}
+.days h3{font-size:18px;margin-bottom:10px}.days .on{background:var(--pink);color:#14183a}.days .on a,.days .on small{color:#14183a}
+.days article+article{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.days b{display:block;font:700 20px Gabarito,sans-serif}.days small{color:var(--mute);font-size:14px}
+.days a{display:block;overflow-wrap:break-word;line-height:1.3;padding-block:4px}.days a.m{font-weight:600;color:var(--ink)}.days a.l{font-size:14px}
+@media(max-width:940px){.days{grid-template-columns:minmax(0,1fr)}.days>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px;border-left:0;border-top:1px solid var(--line)}.days>div:first-child{border-top:0}.days article,.days small{grid-column:2}.days h3{grid-row:1/span 3;margin:2px 0 0}.days a{padding-block:7px}}
+</style>
+<section class="band w" id="week" style="padding-bottom:0"><h2>Classes this week</h2><p>Usual times, worked out from the December class recordings. Teachers can move or cancel a class, so check the course page before you connect.</p><div class="days" id="days"></div></section>
 <style>#late h2{margin-bottom:6px}#late p{color:var(--mute);margin-bottom:18px;max-width:62ch}</style>
-<section class="band w" id="late"><h2 id="lh"></h2><p>The platform still shows an "Add submission" button for these, but the teacher decides whether late work counts.</p><ul id="ll"></ul></section>
+<section class="band w" id="late"><h2 id="lh"></h2><p>Already sent one? Tick it and it leaves this list. A late upload may still be possible, but the teacher decides whether it counts.</p><ul id="ll"></ul></section>
 <style>
 #modules{background:var(--soft);scroll-margin-top:64px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:24px}
 .card{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);text-decoration:none;border-radius:14px;overflow:hidden;transition:transform .18s}
 .card:hover{transform:translateY(-4px)}.card:hover h3{color:var(--link)}
 .card>div{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1;gap:6px}
 .card h3{font-size:21px}.card p{color:var(--mute);font-size:15px;margin-bottom:auto;padding-bottom:10px}.card p b{color:var(--late);font-weight:600}.card .bar{height:8px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card:first-child{grid-column:1/-1}.card:first-child svg{max-height:240px}}
+@media(max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
 .nt{margin-top:24px;color:var(--mute)}
 </style>
 <section id="modules"><div class="w band"><h2>Modules</h2><div class="grid" id="grid"></div>
-<p class="nt">No TP posted yet in <a href="https://elearn.supmti.ac.ma/course/view.php?id=4220" target="_blank" rel="noopener">Interconnexion des réseaux (CCNA 3/4)</a> and <a href="https://elearn.supmti.ac.ma/course/view.php?id=4519" target="_blank" rel="noopener">Développement distribué (XML)</a>.</p></div></section>
+<p class="nt">No TP to track in <a href="https://elearn.supmti.ac.ma/course/view.php?id=4144" target="_blank" rel="noopener">Anglais III</a>, <a href="https://elearn.supmti.ac.ma/course/view.php?id=4220" target="_blank" rel="noopener">Interconnexion des réseaux (CCNA 3/4)</a> and <a href="https://elearn.supmti.ac.ma/course/view.php?id=4519" target="_blank" rel="noopener">Développement distribué (XML)</a>.</p></div></section>
 </div>
 
 <style>
@@ -128,11 +146,11 @@ li small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
 
 <style>
 footer{background:#14183a;color:#d6dcf7}footer .w{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;padding-block:36px}
-footer a{color:#fff}footer p{max-width:60ch;font-size:15px}footer p+p{margin-top:8px}footer div div:last-child a{display:flex;align-items:center;min-height:40px}
-#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;padding:14px 18px;border-radius:10px;background:var(--tom);color:#14183a;font-weight:600;z-index:9}#msg:empty{display:none}
+footer a{color:#fff}footer p{max-width:60ch;font-size:15px}footer p+p{margin-top:8px}footer .btn{margin-top:16px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer}footer div div:last-child a{display:flex;align-items:center;min-height:40px}
+#msg{overflow-wrap:anywhere;position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;padding:14px 18px;border-radius:10px;background:var(--tom);color:#14183a;font-weight:600;z-index:9}#msg:empty{display:none}
 @media(max-width:600px){footer .w{grid-template-columns:minmax(0,1fr)}}
 </style>
-<footer><div class="w"><div><p>Statuses were read from the SUPMTI platform on 27 December 2026. New TPs and new submissions do not appear here by themselves.</p><p>Ticks are saved in this browser only. This is a personal page, not an official SUPMTI site.</p></div><div><a href="https://elearn.supmti.ac.ma/my/courses.php" target="_blank" rel="noopener">Open SUPMTI e-learning</a><a href="#no-box">TPs with no submission box</a><a href="#submitted">Submitted TPs</a></div></div></footer>
+<footer><div class="w"><div><p>Made by a student for the group. Not an official SUPMTI site.</p><p>TPs, due dates and class times were read from the platform on 27 December 2026. New ones do not appear here by themselves.</p><p>Your ticks stay in this browser. Nobody else sees them.</p><button class="btn" id="copy" type="button">Copy my ticks to another device</button></div><div><a href="https://elearn.supmti.ac.ma/my/courses.php" target="_blank" rel="noopener">Open SUPMTI e-learning</a><a href="#no-box">TPs with no submission box</a><a href="#finished">Finished TPs</a></div></div></footer>
 <div id="msg" role="status"></div>
 <script>
 {
@@ -152,14 +170,13 @@ const ART={
  cry:svg(B,ln('M124 84V60a36 36 0 0 1 72 0v24',K,15)+rr(100,80,120,82,C,14)+`<path d="M160 80h46a14 14 0 0 1 14 14v54a14 14 0 0 1-14 14h-46z" fill="${K}" opacity=".22"/>`+ci(160,112,13,P)+rr(154,114,12,30,P,5)+ln('M20 122h62M238 122h62',R,8)),
  mob:svg(C,rr(116,14,94,190,K,16)+rr(124,28,78,170,W,6)+rr(132,38,62,30,B)+[80,104,128,152].map((y,i)=>rr(132,y,16,16,i%2?P:R,4)+rr(154,y+4,i%2?30:38,7,B,3)).join('')+rr(186,48,96,42,P,12)+ci(204,69,8,R)+rr(220,60,48,6,K,3)+rr(220,72,32,6,K,3)),
  atb:svg(P,[0,1,2,3,4].map(c=>[0,1,2,3].map(r=>rr(50+c*46,28+r*33,40,27,c===2?R:r===0?C:W,4)).join('')).join('')+rr(137,22,48,138,'none',7).replace('/>',` stroke="${K}" stroke-width="4"/>`)),
- fr:svg(B,`<path d="M160 52C130 32 80 32 48 44v104c32-12 82-12 112 8z" fill="${W}"/><path d="M160 52c30-20 80-20 112-8v104c-32-12-82-12-112 8z" fill="${P}"/>`+ln('M160 52v104',K,4)+tx(104,118,62,C,'é')+tx(216,118,62,K,'ç')),
- en:svg(P,`<path d="M44 34h120a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H92l-26 24v-24H44a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14z" fill="${C}"/><path d="M196 72h80a14 14 0 0 1 14 14v42a14 14 0 0 1-14 14h-6v22l-24-22h-50a14 14 0 0 1-14-14V86a14 14 0 0 1 14-14z" fill="${K}"/>`+tx(104,84,36,W,'Hello')+tx(236,119,34,P,'Yes?'))
+ fr:svg(B,`<path d="M160 52C130 32 80 32 48 44v104c32-12 82-12 112 8z" fill="${W}"/><path d="M160 52c30-20 80-20 112-8v104c-32-12-82-12-112 8z" fill="${P}"/>`+ln('M160 52v104',K,4)+tx(104,118,62,C,'é')+tx(216,118,62,K,'ç'))
 };
-// status: todo = box open, nothing sent | box = file only | sent = submitted
+// type: todo = has a submission box | box = file only
 const M=[
  ['ia',"Techniques d'intelligence artificielle",4522,[
   [47373,'todo','Rendu #2','TP Chapitre 3, utilisation pratique de ChatGPT','2027-01-02T00:00Z'],
-  [46976,'sent','TP 1','','2026-12-26T00:00Z']]],
+  [46976,'todo','TP 1','','2026-12-26T00:00Z']]],
  ['tic',"Théorie de l'information et codage",4095,[
   [46574,'todo','Exercice de LZW','Séance 9','2026-12-14T21:40Z'],
   [44757,'todo','Exercice Huffman 2','Séance 6, entropie et code de Huffman','2026-11-16T21:15Z'],
@@ -167,14 +184,12 @@ const M=[
   [43817,'todo',"Exercice de l'entropie",'Séance 4','2026-11-02T21:30Z'],
   [43440,'todo','Exercice','Séance 3, no instructions on its page','2026-10-26T20:16Z'],
   [42644,'todo','Devoir N1','Séance 1, numérisation','2026-10-12T21:22Z'],
-  [45205,'sent','Exercice Fano-Shannon','Séance 7','2026-11-23T21:30Z'],
-  [46091,'sent','Contrôle N1','Séance 8','2026-12-07T21:40Z']]],
+  [45205,'todo','Exercice Fano-Shannon','Séance 7','2026-11-23T21:30Z']]],
  ['big','Introduction à la Big Data',4185,[
   [43723,'box','TP1','Séance 3'],[44588,'box','TP2','Séance 4'],[45014,'box','TP3','Séance 5'],
   [44587,'box','TD1','Séance 4'],[45524,'box','TD YARN','Séance 6']]],
  ['net','Administration réseaux',4162,[
-  [44514,'box','TP DHCP',''],[44963,'box','TP DNS Pi-hole',''],[45890,'box','TP SNMP',''],
-  [45385,'sent','Contrôle','','2026-11-26T21:10Z']]],
+  [44514,'box','TP DHCP',''],[44963,'box','TP DNS Pi-hole',''],[45890,'box','TP SNMP','']]],
  ['cry','Cryptographie',4506,[[46809,'box','TP VPN','WireGuard vs OpenVPN']]],
  ['mob','Développement mobile',4122,[
   [43068,'box','TP1','20 October'],[43497,'box','Activité 4','27 October'],
@@ -184,29 +199,33 @@ const M=[
   [44832,'box','Atelier Liste Image','17 November'],[44840,'box','Atelier CardView','17 November'],
   [45262,'box','Atelier Menu','24 November'],[45266,'box','Atelier SQLite','24 November']]],
  ['atb','Analyse et traitements du Big Data',4502,[
-  [46901,'sent','Rapport TP1','Séance 2','2026-12-24T00:00Z'],[47334,'sent','Rapport TP3','Séance 3','2027-01-01T00:00Z']]],
- ['fr','Français III',4487,[[46237,'sent','Devoir 1','','2026-12-14T00:00Z']]],
- ['en','Anglais III',4144,[[45763,'sent','Exam, session normale','','2026-12-02T20:25Z']]]
+  [46901,'todo','Rapport TP1','Séance 2','2026-12-24T00:00Z'],[47334,'todo','Rapport TP3','Séance 3','2027-01-01T00:00Z']]],
+ ['fr','Français III',4487,[[46237,'todo','Devoir 1','','2026-12-14T00:00Z']]]
 ];
-const T=[['to-submit','To submit','todo'],['no-box','No submission box','box'],['submitted','Submitted','sent'],['all','All TPs','']];
-const all=M.flatMap(m=>m[3]), done={}; const ready=true, KEY='tp-tracker-done';
+const T=[['to-submit','To submit','todo'],['no-box','No submission box','box'],['finished','Finished','fin'],['all','All TPs','']];
+// weekday, start (UTC, same as Morocco in December), hours, module, course id, last class page, its date, shown time
+const WK=[[1,19.5,2,"Théorie de l'information et codage",4095,47011,'21 Dec','19:30','tic'],[2,19.5,2,'Développement distribué (XML)',4519,46671,'22 Dec','19:30'],
+ [3,19.5,2,'Français III',4487,47137,'23 Dec','19:30','fr'],[4,19.5,2,'Cryptographie',4506,47251,'24 Dec','19:30','cry'],
+ [5,19.5,2,'Analyse et traitements du Big Data',4502,47297,'25 Dec','19:30','atb'],[6,16,2.5,"Techniques d'intelligence artificielle",4522,47375,'26 Dec','about 16:00','ia'],
+ [6,19.5,2,'Interconnexion des réseaux (CCNA 3/4)',4220,47421,'26 Dec','19:30']];
+const EXAM={mob:'Exam was 3 December',big:'Exam was 4 December'}, DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const all=M.flatMap(m=>m[3]), done={}; const KEY='tp-tracker-done';
 const load=()=>{for(const k in done)delete done[k];try{Object.assign(done,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}};
 load();
 const fmt=(d,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...o}).format(new Date(d));
 const when=d=>fmt(d,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-const days=n=>n+(n===1?' day':' days'), fin=x=>x[1]==='sent'||!!done[x[0]], open=x=>x[1]==='todo'&&!done[x[0]], late=x=>open(x)&&new Date(x[4])<=Date.now();
+const days=n=>n+(n===1?' day':' days'), fin=x=>!!done[x[0]], open=x=>x[1]==='todo'&&!done[x[0]], late=x=>open(x)&&new Date(x[4])<=Date.now();
 const url=x=>`${H}mod/${x[1]==='box'?'resource':'assign'}/view.php?id=${x[0]}`, ext='target="_blank" rel="noopener"';
 const modOf=x=>M.find(m=>m[3].includes(x));
 
 function state(x){
-  if(x[1]==='sent')return ['','Submitted','due '+when(x[4])];
   if(done[x[0]])return ['','Done','ticked by you'];
-  if(x[1]==='box')return ['','Not ticked','nothing to upload'];
+  if(x[1]==='box')return ['','To do','no submission box'];
   const d=new Date(x[4])-Date.now();
   return d>0?['soon',d<DAY?'Less than a day left':days(Math.floor(d/DAY))+' left','due '+when(x[4])]:['late',days(Math.floor(-d/DAY))+' late','was due '+when(x[4])];
 }
 const row=(x,v,mod)=>{const [c,a,b]=state(x),sub=[mod?modOf(x)[1]:'',x[3]].filter(Boolean).join(', ');
-  return `<li class="${done[x[0]]?'off':''}"><label><input type="checkbox" id="${v}${x[0]}" data-id="${x[0]}" aria-label="Done: ${x[2]}" ${fin(x)?'checked':''} ${x[1]==='sent'||!ready?'disabled':''}></label><div><a href="${url(x)}" ${ext}>${x[2]}</a>${sub?`<small>${sub}</small>`:''}</div><div class="st ${c}"><b>${a}</b>${b}</div></li>`};
+  return `<li class="${done[x[0]]?'off':''}"><label><input type="checkbox" id="${v}${x[0]}" data-id="${x[0]}" aria-label="Done: ${x[2]}" ${fin(x)?'checked':''} ></label><div><a href="${url(x)}" ${ext}>${x[2]}</a>${sub?`<small>${sub}</small>`:''}</div><div class="st ${c}"><b>${a}</b>${b}</div></li>`};
 const pct=l=>Math.round(l.filter(fin).length/l.length*100);
 
 function clock(){
@@ -220,28 +239,52 @@ function clock(){
   if($('nxb').dataset.n!==String(n[0])){$('nxb').innerHTML=b;$('nxb').dataset.n=n[0]}
   $('cm').textContent=fmt(d,{month:'short'});$('cday').textContent=fmt(d,{day:'numeric'});
 }
+const crs=c=>`${H}course/view.php?id=${c[4]}`, cls=c=>`${H}mod/bigbluebuttonbn/view.php?id=${c[5]}`;
+function today(){
+  const n=new Date(), wd=n.getUTCDay(), hr=n.getUTCHours()+n.getUTCMinutes()/60, t=WK.filter(c=>c[0]===wd), live=t.find(c=>hr>=c[1]-.25&&hr<c[1]+c[2]);
+  const nx=[...Array(8).keys()].flatMap(k=>WK.filter(c=>c[0]===(wd+k)%7&&(k||c[1]>hr)).map(c=>[k,c])).filter(([k,c])=>k<7||c[1]<=hr)[0];
+  const c=live||nx[1], k=live?0:nx[0], rest=t.filter(x=>x!==c&&x[1]>hr);
+  const head=live?`Usual class time now: ${c[3]}`:k===0?`Usual class today, ${c[7]}: ${c[3]}`:(t.length?'No more classes today':'No class today')+`, ${DN[wd]}`;
+  const text=k?`Next: ${c[3]}, ${k===1?'tomorrow':DN[c[0]]}, ${c[7]}.`:rest.length?`Then ${rest.map(x=>x[3]+' at '+x[7]).join(', ')}.`:'The live link is on the course page once the teacher adds it.';
+  $('day').innerHTML=`<p><b>${head}</b>${text}</p><a class="btn" id="dgo" href="${crs(c)}" ${ext}>Open the course</a><a class="btn g" id="dls" href="${cls(c)}" ${ext}>Last class, ${c[6]}</a>`;
+  $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${d===wd?'on':''}"><h3>${d===wd?'Today':DN[d].slice(0,3)}</h3>${WK.filter(c=>c[0]===d).map(c=>`<article><b>${c[7]}</b><a class="m" href="${crs(c)}" ${ext}>${c[3]}</a><a class="l" href="${cls(c)}" ${ext}>Last class, ${c[6]}</a></article>`).join('')||'<small>No class</small>'}</div>`).join('');
+}
 function home(){
-  clock(); const f=all.filter(fin).length, l=all.filter(late);
+  today(); clock(); const f=all.filter(fin).length, l=all.filter(late);
   $('pt').textContent=`${f} of ${all.length} TPs finished`;$('pb').style.width=pct(all)+'%';
-  $('late').hidden=!l.length;$('lh').textContent=l.length+' late';$('ll').innerHTML=l.map(x=>row(x,'h',1)).join('');
+  $('late').hidden=!l.length;$('lh').textContent=l.length+' past the due date';$('ll').innerHTML=l.map(x=>row(x,'h',1)).join('');
   $('grid').innerHTML=M.map(m=>{const t=m[3],o=t.filter(x=>open(x)&&!late(x)).length,la=t.filter(late).length,b=t.filter(x=>x[1]==='box'&&!fin(x)).length;
-    return `<a class="card" id="c-${m[0]}" href="#m-${m[0]}">${ART[m[0]]}<div><h3>${m[1]}</h3><p>${[o?o+' to submit':'',la?`<b>${la} late</b>`:'',b?b+' not ticked':''].filter(Boolean).join(', ')||'All finished'}</p><div class="bar" role="img" aria-label="${pct(t)}% finished"><i style="width:${pct(t)}%"></i></div></div></a>`}).join('');
+    return `<a class="card" id="c-${m[0]}" href="#m-${m[0]}">${ART[m[0]]}<div><h3>${m[1]}</h3><p>${[o?o+' to submit':'',la?`<b>${la} late</b>`:'',b?b+' to do':''].filter(Boolean).join(', ')||'All finished'}${EXAM[m[0]]?'<br>'+EXAM[m[0]]:''}</p><div class="bar" role="img" aria-label="${pct(t)}% finished"><i style="width:${pct(t)}%"></i></div></div></a>`}).join('');
 }
 function mod(m){
   const i=M.indexOf(m), p=M[(i+M.length-1)%M.length], n=M[(i+1)%M.length], f=m[3].filter(fin).length;
-  $('v-mod').innerHTML=`<div class="mh"><div class="w"><div><h1>${m[1]}</h1><p>${f} of ${m[3].length} finished</p><a class="btn" href="${H}course/view.php?id=${m[2]}" ${ext}>Open the course</a></div>${ART[m[0]]}</div></div><div class="w band">`+
-   [['todo','To submit'],['box','No submission box'],['sent','Submitted']].map(([s,t])=>{const r=m[3].filter(x=>x[1]===s);return r.length?`<div class="grp"><h2>${t}</h2><ul>${r.map(x=>row(x,'m')).join('')}</ul></div>`:''}).join('')+
+  $('v-mod').innerHTML=`<div class="mh"><div class="w"><div><h1>${m[1]}</h1><p>${f} of ${m[3].length} finished${EXAM[m[0]]?'. '+EXAM[m[0]]:''}${WK.filter(c=>c[8]===m[0]).map(c=>`. Class on ${DN[c[0]]}, ${c[7]}`).join('')}</p><a class="btn" href="${H}course/view.php?id=${m[2]}" ${ext}>Open the course</a>${WK.filter(c=>c[8]===m[0]).map(c=>` <a class="btn g" href="${cls(c)}" ${ext}>Last class, ${c[6]}</a>`).join('')}</div>${ART[m[0]]}</div></div><div class="w band">`+
+   [['todo','With a submission box'],['box','No submission box']].map(([s,t])=>{const r=m[3].filter(x=>x[1]===s);return r.length?`<div class="grp"><h2>${t}</h2><ul>${r.map(x=>row(x,'m')).join('')}</ul></div>`:''}).join('')+
    `<div class="pn"><a href="#m-${p[0]}">← ${p[1]}</a><a href="#m-${n[0]}">${n[1]} →</a></div></div>`;
 }
+const inF=(x,t)=>!t||(t==='fin'?fin(x):x[1]===t&&!fin(x));
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function list(f){
   const q=norm($('q').value.trim());
   $('lt').textContent=f[1];
-  $('chips').innerHTML=T.map(t=>`<a id="f-${t[0]}" href="#${t[0]}" ${t===f?'aria-current="page"':''}>${t[1]} <b>${all.filter(x=>!t[2]||x[1]===t[2]&&(t[2]==='sent'||!done[x[0]])).length}</b></a>`).join('');
-  $('res').innerHTML=M.map(m=>{const r=m[3].filter(x=>(!f[2]||x[1]===f[2])&&(!q||norm(m[1]+' '+x[2]+' '+x[3]).includes(q)));
-    return r.length?`<div class="grp"><h2><a href="#m-${m[0]}">${m[1]}</a></h2><ul>${r.map(x=>row(x,'l')).join('')}</ul></div>`:''}).join('')||'<p>No TP matches that search here. Try "All TPs" or another word.</p>';
+  $('chips').innerHTML=T.map(t=>`<a id="f-${t[0]}" href="#${t[0]}" ${t===f?'aria-current="page"':''}>${t[1]} <b>${all.filter(x=>inF(x,t[2])).length}</b></a>`).join('');
+  $('res').innerHTML=M.map(m=>{const r=m[3].filter(x=>inF(x,f[2])&&(!q||norm(m[1]+' '+x[2]+' '+x[3]).includes(q)));
+    return r.length?`<div class="grp"><h2><a href="#m-${m[0]}">${m[1]}</a></h2><ul>${r.map(x=>row(x,'l')).join('')}</ul></div>`:''}).join('')||`<p>${q?'No TP matches that search here. Try "All TPs" or another word.':'Nothing here yet.'}</p>`;
 }
+function take(){ // #done=1,2,3 brings ticks from another device
+  const m=location.hash.match(/^#done=([\d,]+)$/); if(!m)return;
+  const ids=m[1].split(',').filter(i=>all.some(x=>String(x[0])===i)); ids.forEach(i=>done[i]=true);
+  try{localStorage.setItem(KEY,JSON.stringify(done));say(ids.length+' ticks added to this browser.')}catch{say('This browser is blocking saved data.')}
+  history.replaceState(null,'',location.pathname+location.search+'#home');
+}
+let sayT; function say(t){$('msg').textContent=t;clearTimeout(sayT);sayT=setTimeout(()=>$('msg').textContent='',6000)}
+$('copy').addEventListener('click',async()=>{
+  const ids=all.filter(fin).map(x=>x[0]); if(!ids.length)return say('Nothing is ticked yet.');
+  const u=location.origin+location.pathname+'#done='+ids.join(',');
+  try{await navigator.clipboard.writeText(u);say('Link copied. Open it on your other device. Keep it for yourself.')}catch{say(u)}
+});
 function draw(){
+  take();
   const h=location.hash.slice(1), m=M.find(x=>'m-'+x[0]===h), f=T.find(t=>t[0]===h), a=document.activeElement?.id;
   $('v-home').hidden=!!(m||f);$('v-mod').hidden=!m;$('v-list').hidden=!f;
   m?mod(m):f?list(f):home();
@@ -257,7 +300,7 @@ document.addEventListener('change',e=>{
 $('q').addEventListener('input',draw);
 addEventListener('hashchange',()=>{draw();location.hash==='#modules'?$('modules').scrollIntoView():scrollTo(0,0)});
 draw(); if(location.hash==='#modules')$('modules').scrollIntoView();
-setInterval(()=>{if(!document.hidden&&!$('v-home').hidden)clock()},3e4);
+setInterval(()=>{if(!document.hidden&&!$('v-home').hidden&&!$('v-home').contains(document.activeElement)){today();clock()}},3e4);
 addEventListener('storage',e=>{if(e.key===KEY){load();draw()}});
 }
 </script>
