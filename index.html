@@ -224,7 +224,7 @@ const ADD={4144:[[45763,'exam','Examen Anglais III','Session normale S1','2026-1
  4122:[[45927,'exam','Examen Android','Session normale S1','2026-12-03T20:15Z','resource']],
  4185:[[45856,'exam','Examen QCM Big Data A','','2026-12-04T19:45Z','quiz'],[45495,'exam','QCM Big Data A','Séance 6',null,'quiz']]};
 // days with no class although the timetable has one; add a date here
-const OFF=new Set(['2027-01-01']);
+const OFF=new Set(['2027-01-01','2027-01-11','2027-01-14']);
 const slots=(w,k)=>OFF.has(iso(k))?[]:WK.filter(c=>c.w===(w+k)%7);
 const extra=w=>M.filter(m=>m[4]?.[1]===iso(0)&&!slots(w,0).some(c=>c.m===m)).map(m=>({w,s:19.5,e:21.5,m,t:'',x:1}));
 const fin=x=>!!done[x[0]], open=x=>x[1]==='todo'&&!fin(x), late=x=>open(x)&&!!x[4]&&new Date(x[4])<=Date.now(), modOf=x=>M.find(m=>m[3].includes(x));
