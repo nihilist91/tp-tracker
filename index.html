@@ -177,7 +177,7 @@ fr:{loc:'fr-FR',nav:["Aujourd'hui",'À rendre','Modules','Tout'],title:'TP track
  none:"Pas de cours aujourd'hui",over:"Plus de cours aujourd'hui",live:t=>`C'est l'heure du cours, d'habitude ${t}.`,today:t=>`Aujourd'hui, d'habitude ${t}.`,extra:"Nouvelle page de cours aujourd'hui.",next:(n,d,t)=>`Prochain cours : <strong>${n}</strong>, ${d} ${t}.`,tom:'demain',also:x=>`Aussi : ${x}.`,
  ready:'La page du cours est prête.',wait:"La page du cours n'est pas encore là. Elle arrive souvent juste avant le début.",noT:"Pas encore d'horaires. Ils s'affichent dès qu'une page de cours est ajoutée.",
  at:t=>t.startsWith('about ')?'vers '+t.slice(6).replace(':00','h').replace(':','h'):'à '+t.replace(':','h'),clock:t=>t.replace(/^about /,'vers ').replace(':00','h').replace(':','h'),
- join:'Rejoindre le cours',tpage:'Page du cours du jour',npage:'Nouvelle page de cours',last:d=>`Dernier cours, ${d}`,course:'Ouvrir le module',free:'Pas de cours',now:"Aujourd'hui",
+ join:'Rejoindre le cours',tpage:'Page du cours du jour',npage:'Nouvelle page de cours',last:d=>`Dernier cours, ${d}`,course:'Ouvrir le module',free:'Pas de cours',off:'Jour férié',hol:"C'est un jour férié.",now:"Aujourd'hui",
  nextH:'À venir',nil:"Rien à rendre pour l'instant, et pas d'examen annoncé.",lateLink:n=>n===1?'Voir le TP en retard':`Voir les ${n} TP en retard`,inD:n=>n?`${n} jour${n>1?'s':''}`:"Aujourd'hui",
  mid:d=>`${d} avant minuit`,atH:(d,t)=>`${d} à ${t.replace(':','h')}`,lateN:n=>`${n} TP en retard`,moreN:n=>n===1?"Afficher l'autre":`Afficher les ${n} autres`,less:'Afficher moins',
  dLate:n=>n?`${n} jour${n>1?'s':''} de retard`:"En retard d'aujourd'hui",dLeft:n=>n?`Encore ${n} jour${n>1?'s':''}`:"Dernier jour",due:d=>`à rendre ${d}`,was:d=>`date limite : ${d}`,done:'Fini',by:'coché par vous',todo:'À faire',nobox:'pas de dépôt',tosub:'À rendre',nodue:'pas de date limite',
@@ -192,7 +192,7 @@ en:{loc:'en-GB',nav:['Today','To submit','Modules','All'],title:'SUPMTI TP track
  none:'No class today',over:'No more classes today',live:t=>`Class time now, usually ${t}.`,today:t=>`Today, usually ${t}.`,extra:'New class page today.',next:(n,d,t)=>`Next class: <strong>${n}</strong>, ${d} ${t}.`,tom:'tomorrow',also:x=>`Also: ${x}.`,
  ready:'The class page is ready.',wait:'The class page is not there yet. It often appears just before the start.',noT:'No class times yet. They appear here once a class page is added.',
  at:t=>t.startsWith('about ')?'around '+t.slice(6):'at '+t,clock:t=>t.replace(/^about /,'around '),
- join:'Join the class',tpage:"Today's class page",npage:'New class page',last:d=>`Last class, ${d}`,course:'Open the module',free:'No class',now:'Today',
+ join:'Join the class',tpage:"Today's class page",npage:'New class page',last:d=>`Last class, ${d}`,course:'Open the module',free:'No class',off:'Holiday',hol:'It is a public holiday.',now:'Today',
  nextH:'Coming up',nil:'Nothing to submit right now, and no exam announced.',lateLink:n=>n===1?'See the late TP':`See the ${n} late TPs`,inD:n=>n?`${n} day${n>1?'s':''}`:'Today',
  mid:d=>`${d} before midnight`,atH:(d,t)=>`${d} at ${t}`,lateN:n=>`${n} late TP${n>1?'s':''}`,moreN:n=>`Show ${n} more`,less:'Show fewer',
  dLate:n=>n?`${n} day${n>1?'s':''} late`:'Late since today',dLeft:n=>n?`${n} day${n>1?'s':''} left`:'Last day',due:d=>`due ${d}`,was:d=>`was due ${d}`,done:'Finished',by:'ticked by you',todo:'To do',nobox:'no submission box',tosub:'To submit',nodue:'no due date',
@@ -223,7 +223,10 @@ const ADD={4144:[[45763,'exam','Examen Anglais III','Session normale S1','2026-1
  4162:[[45385,'exam','Contrôle Administration des réseaux','','2026-11-26T21:10Z','assign']],
  4122:[[45927,'exam','Examen Android','Session normale S1','2026-12-03T20:15Z','resource']],
  4185:[[45856,'exam','Examen QCM Big Data A','','2026-12-04T19:45Z','quiz'],[45495,'exam','QCM Big Data A','Séance 6',null,'quiz']]};
-const extra=w=>M.filter(m=>m[4]?.[1]===iso(0)&&!WK.some(c=>c.w===w&&c.m===m)).map(m=>({w,s:19.5,e:21.5,m,t:'',x:1}));
+// days with no class although the timetable has one; add a date here
+const OFF=new Set(['2027-01-01']);
+const slots=(w,k)=>OFF.has(iso(k))?[]:WK.filter(c=>c.w===(w+k)%7);
+const extra=w=>M.filter(m=>m[4]?.[1]===iso(0)&&!slots(w,0).some(c=>c.m===m)).map(m=>({w,s:19.5,e:21.5,m,t:'',x:1}));
 const fin=x=>!!done[x[0]], open=x=>x[1]==='todo'&&!fin(x), late=x=>open(x)&&!!x[4]&&new Date(x[4])<=Date.now(), modOf=x=>M.find(m=>m[3].includes(x));
 const url=x=>`${H}mod/${x[1]==='todo'?'assign':x[5]}/view.php?id=${x[0]}`, crs=m=>`${H}course/view.php?id=${m[2]}`, page=m=>`${H}mod/bigbluebuttonbn/view.php?id=${m[4][0]}`;
 const FL=[['to-submit','todo'],['no-box','box'],['exams','exam'],['finished','fin'],['all','']], inF=(x,t)=>!t||(t==='fin'?fin(x):x[1]===t&&!fin(x));
@@ -244,8 +247,8 @@ const lab=(c,k)=>!fresh7(c,k)?T.last(fmt(c.m[4][1],{day:'numeric',month:'short'}
 const plink=(c,k,cl,id='')=>c.m[4]?`<a class="${cl}" ${id} href="${page(c.m)}" ${ext}>${lab(c,k)}</a>`:'';
 
 function today(){
-  const [w,h]=clock(), X=extra(w), t=WK.filter(c=>c.w===w), live=t.find(c=>h>=c.s-.25&&h<c.e);
-  const n=[...Array(8).keys()].flatMap(k=>WK.filter(c=>c.w===(w+k)%7&&(k||c.s>h)).map(c=>[k,c]))[0];
+  const [w,h]=clock(), X=extra(w), t=slots(w,0), live=t.find(c=>h>=c.s-.25&&h<c.e);
+  const n=[...Array(8).keys()].flatMap(k=>slots(w,k).filter(c=>k||c.s>h).map(c=>[k,c]))[0];
   const c=live||(n&&!n[0]?n[1]:X[0]||n?.[1]), k=live||c===X[0]?0:n?n[0]:0, date=`<p class="date"><span>${cap(fmt(Date.now(),LG))}</span></p>`;
   const m=c?.m, cur=M.find(x=>'#m-'+x[0]===location.hash)||m||M[0], cc=CV[cur[0]]||SPARE[cur[2]%4];
   document.body.style.cssText=col(cur)+VAR+';--db:light-dark(var(--c),#1b1836);--dt:light-dark(var(--on),#e9e5ff)'; document.querySelector('meta[name=theme-color]').content=matchMedia('(prefers-color-scheme:dark)').matches?'#1b1836':cc[0];
@@ -254,11 +257,11 @@ function today(){
     const rest=t.concat(X).filter(y=>y!==c&&(y.s>h||y.x)), nw=!k&&fresh7(c,0), mod=g=>`<a class="btn${g}" id="dgo" href="${crs(m)}" ${ext}>${T.course}</a>`;
     const l1=k?T.next(m[1],k===1?T.tom:wdn(c.w),T.at(c.t)):live?T.live(T.at(c.t)):c.x?T.extra:T.today(T.at(c.t));
     const l2=k?'':rest.length?T.also(rest.map(y=>y.m[1]+(y.t?' '+T.at(y.t):'')).join(', ')):nw?T.ready:T.wait;
-    $('day').innerHTML=date+`<h1>${k?(t.length?T.over:T.none):m[1]}</h1><p class="l">${l1}</p>${l2?`<p class="l">${l2}</p>`:''}<div class="btns">${nw?plink(c,k,'btn go','id="dls"')+mod(''):mod(' go')+plink(c,k,'btn','id="dls"')}</div>`;
+    $('day').innerHTML=date+`<h1>${k?(t.length?T.over:T.none):m[1]}</h1><p class="l">${l1}</p>${l2?`<p class="l">${l2}</p>`:k&&OFF.has(iso(0))?`<p class="l">${T.hol}</p>`:''}<div class="btns">${nw?plink(c,k,'btn go','id="dls"')+mod(''):mod(' go')+plink(c,k,'btn','id="dls"')}</div>`;
   }
   const up=all.filter(x=>x[1]!=='box'&&!fin(x)&&x[4]&&new Date(x[4])>Date.now()).sort((a,b)=>new Date(a[4])-new Date(b[4])).slice(0,3), l=all.filter(late).length;
   $('next').innerHTML=`<h2>${T.nextH}</h2>`+(up.length?`<ul class="nx">${up.map((x,i)=>`<li><div><a id="n${x[0]}" href="${url(x)}" ${ext}>${x[2]}</a><small>${nb(modOf(x))}${modOf(x)[1]}</small><small>${x[1]==='exam'?cap(T.exF(D(x[4],LG))):cap(D(x[4],LG))}</small></div><span class="in">${T.inD(Math.floor((new Date(x[4])-Date.now())/DAY))}${i?'':'<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M70 3C40-1 6 4 3 19c-3 14 24 19 50 18 26 0 45-7 44-19C96 6 66 1 34 6"/></svg>'}</span></li>`).join('')}</ul>`:`<p class="l">${T.nil}</p>`)+(l?`<div class="btns"><a class="btn" id="nl" href="#to-submit">${T.lateLink(l)}</a></div>`:'');
-  $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>{const k=(d-w+7)%7;return `<div class="${k?'':'on'}"><h3>${k?cap(wdn(d)):T.now}</h3>${WK.filter(c=>c.w===d).concat(k?[]:X).map(c=>`<article style="${col(c.m)+VAR}">${c.t?`<b>${T.clock(c.t)}</b>`:''}<a class="m" href="#m-${c.m[0]}">${c.m[1]}</a>${plink(c,k,'l')}</article>`).join('')||`<small>${T.free}</small>`}</div>`}).join('');
+  $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>{const k=(d-w+7)%7;return `<div class="${k?'':'on'}"><h3>${k?cap(wdn(d)):T.now}</h3>${slots(w,k).concat(k?[]:X).map(c=>`<article style="${col(c.m)+VAR}">${c.t?`<b>${T.clock(c.t)}</b>`:''}<a class="m" href="#m-${c.m[0]}">${c.m[1]}</a>${plink(c,k,'l')}</article>`).join('')||`<small>${OFF.has(iso(k))?T.off:T.free}</small>`}</div>`}).join('');
 }
 function home(){
   const f=all.filter(fin).length, l=all.filter(late).sort((a,b)=>new Date(b[4])-new Date(a[4]));
